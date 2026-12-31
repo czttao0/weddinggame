@@ -41,7 +41,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       choices: [
         {
           label: '「走！我陪你落樓下幫手搬上嚟！」',
-          effects: { stamina: -6, smoothness: 4, brotherhood: 3, bridesmaidImpression: 6, mood: 3 },
+          effects: { stamina: -12, smoothness: 4, brotherhood: 3, bridesmaidImpression: 6, mood: 3 },
           affinity: { sam: 8, onnie: 4 },
           flags: { helpedLunchPickup: true },
           next: 'a4_s01c_help_yes'
@@ -157,6 +157,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       choices: [
         {
           label: '同兄弟團圍埋喺窗邊吹水（阿軍／Gordon／Marcus）',
+          flags: { broCare: true },
           next: 'a4_s04_bro_table'
         },
         {
@@ -165,9 +166,24 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
         },
         {
           label: '行去隔離張梳化，同嚟攞飯盒嘅姊妹傾計',
-          next: 'a4_s04_sister_pick'
+          next: (state) => ((state.flags.sisterHelps || 0) >= 2 ? 'a4_s04_marcus_tease' : 'a4_s04_sister_pick')
         }
       ]
+    },
+
+    a4_s04_marcus_tease: {
+      id: 'a4_s04_marcus_tease',
+      act: 4,
+      actTitle: '第四幕・午膳',
+      sceneTitle: '兄弟暗寸・重色輕友',
+      bg: 'lunch_room',
+      chars: [{ id: 'marcus', slot: 'center', emotion: 'smug' }],
+      lines: [
+        { speaker: 'marcus', emotion: 'smug', text: '「重色輕友，由朝早幫到而家，你今日係咪報名做姊妹團㗎？」' },
+        { speaker: 'protagonist', text: '（……班兄弟好似已經開始有啲微言。）' }
+      ],
+      effects: { brotherhood: -8, groomDissatisfaction: 6 },
+      next: 'a4_s04_sister_pick'
     },
 
     a4_s04_bro_table: {

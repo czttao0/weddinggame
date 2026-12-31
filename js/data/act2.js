@@ -130,10 +130,10 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       choices: [
         {
           label: '豁出去跳到爆汗！連表情管理都做足',
-          effects: { brotherhood: 6, bridesmaidImpression: 12, smoothness: 4, stamina: -12, mood: 3 },
+          effects: { bridesmaidImpression: 12, smoothness: 4, stamina: -18, mood: 3 },
           affinity: { onnie: 6, momo: 8, groom: 4 },
           flags: { danceEffort: 'hard' },
-          next: 'a2_s04_dance_hard'
+          next: (state) => (state.flags.gamePosition === 'front' ? 'a2_s04_dance_steal_spotlight' : 'a2_s04_dance_hard')
         },
         {
           label: '正常配合跳齊基本動作（穩陣交差）',
@@ -168,6 +168,28 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
         { speaker: 'alexis', emotion: 'happy', text: '「真係好落力……我都忍唔住笑到眼淚飆出嚟。」' },
         { speaker: 'protagonist', text: '（喘晒氣……但見到大家笑成咁，呢隻汗流得值！）' }
       ],
+      effects: { brotherhood: 6 },
+      next: 'a2_s04b_thirsty_choice'
+    },
+
+    a2_s04_dance_steal_spotlight: {
+      id: 'a2_s04_dance_steal_spotlight',
+      act: 2,
+      actTitle: '第二幕・接新娘',
+      sceneTitle: 'C 位太搶鏡・Gordon 當場寸爆！',
+      bg: 'bridal_door',
+      chars: [
+        { id: 'gordon', slot: 'left', emotion: 'angry' },
+        { id: 'groom', slot: 'right', emotion: 'angry' }
+      ],
+      lines: [
+        { speaker: null, text: '你企正最前排 C 位跳到爆汗派心，姊妹團尖叫連連，但新郎反而完全被你遮住喺後面……' },
+        { speaker: 'gordon', emotion: 'angry', text: '「你博咩啫，又唔係你結婚！搶晒新郎鏡好型咩？」' },
+        { speaker: 'groom', emotion: 'angry', text: '「（勉強笑一笑，眼神有少少無奈）……係跳得幾落力嘅。」' },
+        { speaker: 'protagonist', text: '（……太過火，搶咗老友風頭添。）' }
+      ],
+      effects: { brotherhood: -10, groomDissatisfaction: 10 },
+      affinity: { gordon: -6, groom: -6 },
       next: 'a2_s04b_thirsty_choice'
     },
 
@@ -229,7 +251,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
           label: '問揸住兩支飲品嘅 Momo 攞水',
           next: (state) => (state.flags.danceEffort === 'lazy' ? 'a2_s04c_water_sister_cool' : 'a2_s04c_water_momo')
         },
-        { label: '返去搵伴郎森攞兄弟團後備水', next: 'a2_s04c_water_sam' }
+        { label: '返去搵伴郎森攞兄弟團後備水', flags: { broCare: true }, next: 'a2_s04c_water_sam' }
       ]
     },
 
@@ -471,9 +493,15 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       choices: [
         {
           label: '順住 Onnie 講：「開門梗係要誠意，兄弟我哋加碼到 $3,888 好唔好？」',
-          effects: { smoothness: 4, bridesmaidImpression: 6 },
-          affinity: { onnie: 10, jenny: -6 },
-          next: 'a2_s09_red_packet'
+          effects: { smoothness: 4, bridesmaidImpression: 8, groomDissatisfaction: 10, brotherhood: -6 },
+          affinity: { onnie: 10, jenny: -6, groom: -6 },
+          next: 'a2_s08b_groom_money'
+        },
+        {
+          label: '企硬幫新郎講價：「$1,888 已經好意頭啦，大家唔好傷和氣！」',
+          effects: { brotherhood: 6, groomDissatisfaction: -6, bridesmaidImpression: -10, smoothness: -4 },
+          affinity: { groom: 6, onnie: -6, jenny: -6 },
+          next: 'a2_s08b_bargain_cold'
         },
         {
           label: '沉默是金',
@@ -487,6 +515,36 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
           next: 'a2_s09_red_packet'
         }
       ]
+    },
+
+    a2_s08b_groom_money: {
+      id: 'a2_s08b_groom_money',
+      act: 2,
+      actTitle: '第二幕・接新娘',
+      sceneTitle: '新郎細聲黑面',
+      bg: 'bridal_door',
+      chars: [{ id: 'groom', slot: 'center', emotion: 'angry' }],
+      lines: [
+        { speaker: 'groom', emotion: 'angry', text: '「（細聲）喂！啲錢係我出㗎，你唔問我一聲就幫我加碼？」' },
+        { speaker: 'protagonist', text: '（……原來幫姊妹說話，新郎條氣未必順。）' }
+      ],
+      next: 'a2_s09_red_packet'
+    },
+
+    a2_s08b_bargain_cold: {
+      id: 'a2_s08b_bargain_cold',
+      act: 2,
+      actTitle: '第二幕・接新娘',
+      sceneTitle: '姊妹嫌孤寒',
+      bg: 'bridal_door',
+      chars: [
+        { id: 'jenny', slot: 'left', emotion: 'angry' },
+        { id: 'onnie', slot: 'right', emotion: 'neutral' }
+      ],
+      lines: [
+        { speaker: 'jenny', emotion: 'angry', text: '「講價講到咁孤寒，你哋班兄弟真係好意思講出口？」' }
+      ],
+      next: 'a2_s09_red_packet'
     },
 
     a2_s09_red_packet: {

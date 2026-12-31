@@ -46,14 +46,16 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       choices: [
         {
           label: '即刻企去上風位用西裝褸幫姊妹團同新娘擋風',
-          effects: { bridesmaidImpression: 12, smoothness: 4, stamina: -8, mood: 2 },
+          effects: { bridesmaidImpression: 12, smoothness: -4, brotherhood: -6, stamina: -14, mood: 2 },
           affinity: { onnie: 8, diana: 6, bride: 6 },
-          next: 'a5_s03_group_hub'
+          flags: { wkWindWall: true },
+          next: 'a5_s02b_wind_coat_backfire'
         },
         {
           label: '衝去救攝影師塊反光板，順便幫森壓住道具箱',
-          effects: { smoothness: 5, brotherhood: 3, stamina: -8 },
+          effects: { smoothness: 5, brotherhood: 3, stamina: -14 },
           affinity: { sam: 10 },
+          flags: { wkWindWall: true },
           next: 'a5_s03_group_hub'
         },
         {
@@ -63,6 +65,20 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
           next: 'a5_s03_group_hub'
         }
       ]
+    },
+
+    a5_s02b_wind_coat_backfire: {
+      id: 'a5_s02b_wind_coat_backfire',
+      act: 5,
+      actTitle: '第五幕・外拍',
+      sceneTitle: '唔齊裝・吹到凍晒',
+      bg: 'west_kowloon',
+      chars: [{ id: 'gordon', slot: 'center', emotion: 'smug' }],
+      lines: [
+        { speaker: 'gordon', emotion: 'smug', text: '「嘩，除晒褸影合照得你一個唔齊裝，凍唔凍呀？」' },
+        { speaker: 'protagonist', text: '（……好心擋風反而搞到自己唔齊裝兼吹到凍晒。）' }
+      ],
+      next: 'a5_s03_group_hub'
     },
 
     a5_s03_group_hub: {
@@ -86,6 +102,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
         },
         {
           label: '同兄弟團（阿軍／Marcus）研究搞鬼大合照 Pose',
+          flags: { broCare: true },
           next: 'a5_s04_bro_shoot'
         }
       ]

@@ -45,7 +45,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       choices: [
         {
           label: '即刻自己衝落樓下搵紅傘',
-          effects: { stamina: -10, smoothness: 5, brotherhood: 4 },
+          effects: { stamina: -15, smoothness: 5, brotherhood: 4 },
           affinity: { sam: 8, groom: 4 },
           next: 'a3_s03_alexis_tray_crisis'
         },
@@ -186,7 +186,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
           label: '交畀 Momo',
           effects: { smoothness: 2, bridesmaidImpression: 4, heartbeat: 4 },
           affinity: { momo: 8 },
-          flags: { momoChat: true },
+          flags: { momoChat: true, sisterHelp: true },
           next: 'a3_s04c_label_momo'
         },
         {
@@ -274,16 +274,31 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
           next: 'a3_s06_pantry_clash'
         },
         {
-          label: '笑笑口敷衍過關：「哈哈…」',
-          effects: { smoothness: 3, mood: -3 },
-          next: 'a3_s06_pantry_clash'
-        },
-        {
           label: '乘機 chok 下姊妹感情狀態：「有無姊妹都係未拍拖呀，可以一齊過嚟答！」',
           effects: { bridesmaidImpression: -20, mood: 2 },
           next: 'a3_s05b_elder_chok_cold'
+        },
+        {
+          label: '「好喇我哋唔好傾呢啲，快啲去嗰邊排隊影相喇。」',
+          effects: { smoothness: -8, groomDissatisfaction: 10 },
+          affinity: { groom: -6 },
+          next: 'a3_s05b_elder_rush_backfire'
         }
       ]
+    },
+
+    a3_s05b_elder_rush_backfire: {
+      id: 'a3_s05b_elder_rush_backfire',
+      act: 3,
+      actTitle: '第三幕・長輩斟茶',
+      sceneTitle: '催長輩反效果',
+      bg: 'tea_room',
+      chars: [],
+      lines: [
+        { speaker: null, text: '點知隔離嘅新娘爸爸聽到，誤以為你係咁催老人家，行埋嚟輕輕拍你膊頭提醒：「後生仔，自己人嚟㗎，唔好似旅行團導遊咁催老人家啦！」' },
+        { speaker: 'protagonist', text: '（……明明只係想轉移話題，點知畀外父誤會咗我催老人家。）' }
+      ],
+      next: 'a3_s06_pantry_clash'
     },
 
     a3_s05b_elder_chok_cold: {
@@ -322,14 +337,14 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       choices: [
         {
           label: '輕輕敲門扮唔知：「兩位姊妹，新郎催影大合照啦！」',
-          effects: { smoothness: 3, bridesmaidImpression: 6 },
-          affinity: { onnie: 6 },
-          next: 'a3_s06c_tea_sister_hub'
+          effects: { smoothness: 4, bridesmaidImpression: -4 },
+          affinity: { onnie: 6, jenny: -10 },
+          next: 'a3_s06b_pantry_jenny'
         },
         {
           label: '即刻退後兩步當無聽到',
-          effects: { mood: 2 },
-          next: 'a3_s06c_tea_sister_hub'
+          effects: { smoothness: -6, mood: 2 },
+          next: 'a3_s06b_pantry_delay'
         },
         {
           label: '繼續偷聽，了解更多詳情',
@@ -338,6 +353,36 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
           next: 'a3_s06b_girls_school_secret'
         }
       ]
+    },
+
+    a3_s06b_pantry_jenny: {
+      id: 'a3_s06b_pantry_jenny',
+      act: 3,
+      actTitle: '第三幕・長輩斟茶',
+      sceneTitle: '被打斷嘅火藥味',
+      bg: 'corridor',
+      chars: [
+        { id: 'onnie', slot: 'left', emotion: 'neutral' },
+        { id: 'jenny', slot: 'right', emotion: 'angry' }
+      ],
+      lines: [
+        { speaker: 'jenny', emotion: 'angry', text: '「喂，你企喺門口偷聽咗幾耐呀？」' },
+        { speaker: 'onnie', emotion: 'neutral', text: '「算啦 Jenny，出返去影大合照先。」' }
+      ],
+      next: 'a3_s06c_tea_sister_hub'
+    },
+
+    a3_s06b_pantry_delay: {
+      id: 'a3_s06b_pantry_delay',
+      act: 3,
+      actTitle: '第三幕・長輩斟茶',
+      sceneTitle: '拖慢大合照流程',
+      bg: 'corridor',
+      chars: [],
+      lines: [
+        { speaker: null, text: '你靜靜退開咗，結果佢哋兩個喺茶水間再爭執咗十分鐘，大合照流程足足拖慢咗一截。' }
+      ],
+      next: 'a3_s06c_tea_sister_hub'
     },
 
     a3_s06b_girls_school_secret: {
@@ -388,6 +433,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
           label: '留低幫森執拾空茶杯',
           effects: { smoothness: 3, brotherhood: 4 },
           affinity: { sam: 6 },
+          flags: { broCare: true },
           next: 'a3_s07_ahgwan_gate'
         }
       ]
@@ -406,6 +452,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       ],
       effects: { smoothness: 3, bridesmaidImpression: 6, heartbeat: 6 },
       affinity: { diana: 10 },
+      flags: { sisterHelp: true },
       next: 'a3_s07_ahgwan_gate'
     },
 
@@ -421,6 +468,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       ],
       effects: { smoothness: 3, bridesmaidImpression: 6, heartbeat: 6, mood: 3 },
       affinity: { alexis: 10 },
+      flags: { sisterHelp: true },
       next: 'a3_s07_ahgwan_gate'
     },
 
@@ -437,7 +485,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       ],
       effects: { smoothness: 2, bridesmaidImpression: 6, heartbeat: 6, mood: 2 },
       affinity: { momo: 10 },
-      flags: { momoChat: true },
+      flags: { momoChat: true, sisterHelp: true },
       next: 'a3_s07_ahgwan_gate'
     },
 
@@ -471,6 +519,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
           label: '「你下次返香港，隨時約班兄弟出嚟踢波！」',
           effects: { brotherhood: 4, mood: 2 },
           affinity: { ahgwan: 10 },
+          flags: { broCare: true },
           next: 'a3_s08_gordon_balcony'
         },
         {

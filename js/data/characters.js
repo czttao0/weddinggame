@@ -10,7 +10,7 @@ window.WeddingGame = window.WeddingGame || {};
   WG.CHARACTERS = {
     protagonist: {
       id: 'protagonist',
-      name: '阿傑',
+      name: 'Jonathan',
       role: '男主角・兄弟團',
       camp: 'groomsmen',
       color: '#3f5f8f',
@@ -22,7 +22,7 @@ window.WeddingGame = window.WeddingGame || {};
     },
     groom: {
       id: 'groom',
-      name: '新郎',
+      name: 'Toto',
       role: '新郎・大學同學',
       camp: 'couple',
       color: '#8c6239',

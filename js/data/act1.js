@@ -30,7 +30,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       choices: [
         {
           label: '5:45 鬧鐘（預計 6:30 出發・早到穩陣）',
-          setStamina: 70,
+          setStamina: 75,
           flags: { arrival: 'early', alarm: '5:45' },
           effects: { mood: 2 },
           next: 'a1_s02_lobby_check'
@@ -44,7 +44,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
         },
         {
           label: '6:15 鬧鐘（預計 7:00 出發・博一博唔塞車）',
-          setStamina: 90,
+          setStamina: 85,
           flags: { arrival: 'bus_skip', alarm: '6:15' },
           next: 'a1_s02_lobby_check'
         },
@@ -162,13 +162,14 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
           label: '幫森一齊點齊物資清單',
           effects: { smoothness: 3, brotherhood: 4, stamina: -5, groomDissatisfaction: -5 },
           affinity: { sam: 10 },
+          flags: { broCare: true },
           next: 'a1_s04b_mcdonalds'
         },
         {
           label: '同阿軍傾計敘舊，問佢返香港習唔習慣',
           effects: { brotherhood: 4, mood: 3, groomDissatisfaction: -3 },
           affinity: { ahgwan: 10 },
-          flags: { chattedAhgwanEarly: true },
+          flags: { chattedAhgwanEarly: true, broCare: true },
           next: 'a1_s04b_mcdonalds'
         }
       ]
@@ -210,6 +211,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
           label: '自動請纓幫森拎早餐落去畀姊妹',
           effects: { bridesmaidImpression: 8, stamina: -4, smoothness: 2 },
           affinity: { sam: 6, onnie: 5, momo: 5 },
+          flags: { sisterHelp: true },
           next: 'a1_s04c_mcd_sisters'
         },
         {
@@ -365,9 +367,9 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       choices: [
         {
           label: '即刻行埋去：「森，我同你一齊搬！」',
-          effects: { stamina: -8, brotherhood: 6, smoothness: 3, mood: 2 },
+          effects: { stamina: -14, brotherhood: 6, smoothness: 3, mood: 2 },
           affinity: { sam: 12, gordon: -3 },
-          flags: { helpedSamCarry: true },
+          flags: { helpedSamCarry: true, broCare: true },
           next: 'a1_s08b_carry_sam'
         },
         {
@@ -471,6 +473,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
           label: '正正經經幫手拎：「冇問題，我即刻幫你送過去。」',
           effects: { bridesmaidImpression: 10, smoothness: 3, stamina: -5, heartbeat: 5 },
           affinity: { diana: 8 },
+          flags: { sisterHelp: true },
           next: 'a1_s13_groom_check'
         },
         {
@@ -520,6 +523,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
           label: '踎低默默幫 Alexis 執返花瓣，唔好理兩個鬧交',
           effects: { bridesmaidImpression: 10, smoothness: 3, stamina: -5, mood: 2, heartbeat: 5 },
           affinity: { alexis: 12, onnie: 8 },
+          flags: { sisterHelp: true },
           next: 'a1_s13_groom_check'
         },
         {
@@ -539,7 +543,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       sceneTitle: '走廊初遇・Momo 嘅反差',
       bg: 'corridor',
       chars: [{ id: 'momo', slot: 'center', emotion: 'sad' }],
-      flags: { momoChat: true },
+      flags: { momoChat: true, sisterHelp: true },
       lines: [
         { speaker: null, text: '窗邊企住個細細粒嘅女仔，望住手機屏幕靜靜地發呆，眼神有少少疲倦同惹人憐憫。' },
         { speaker: null, text: '一聽到你腳步聲，佢竟然喺半秒內切換成超燦爛笑容：' },
@@ -657,7 +661,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       ],
       lines: [
         { speaker: 'sam', emotion: 'neutral', text: '「開門利是、花襟、手花、飲用水……全部點齊晒！」' },
-        { speaker: 'marcus', emotion: 'cool', text: '「各位，第一幕熱身完畢。跟住落嚟就係今日第一個大 Boss——新娘房門外。」' }
+        { speaker: 'marcus', emotion: 'cool', text: '「各位，第一幕熱身完畢。跟住落嚟就係今日第一個大 Boss——接新娘。」' }
       ],
       next: 'a1_s16_act1_end'
     },

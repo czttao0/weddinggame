@@ -11,6 +11,66 @@ window.WeddingGame = window.WeddingGame || {};
     drunk: '醉意值'
   };
 
+  const BGM_SCENES = {
+    ceremony_march: [
+      'a6_s05_march_in',
+      'a6_s05b_dad_handover',
+      'a6_s06_vow_moment',
+      'a6_s06b_kiss_cheers',
+      'a6_s06c_signing_cert'
+    ],
+    banquet_intro: [
+      'a7_s04b_first_march_in',
+      'a7_s05_suckling_pig'
+    ]
+  };
+
+  const NO_LOG_SCENES = [
+    'a1_s02_lobby_check',
+    'a3_s08_gordon_balcony'
+  ];
+
+  const SCENE_SFX = {
+    a1_s01_night_msg: 'vibrate',
+    a2_s02_door_standoff: 'knock',
+    a2_s10_door_open: 'cheer',
+    a3_s03_alexis_tray_crisis: 'clink',
+    a4_s07_heartbeat_unlock: 'heartbeat',
+    a4_s07_heartbeat_unlock_diana: 'heartbeat',
+    a4_s07_heartbeat_unlock_alexis: 'heartbeat',
+    a5_s01_wk_arrive: 'wind',
+    a5_s02_wind_crisis: 'wind',
+    a5_s04_bro_shoot: 'shutter',
+    a5_s04_momo_heart: 'heartbeat',
+    a6_s06b_kiss_cheers: 'cheer',
+    a6_s08_photo_marathon: 'shutter',
+    a7_s02b_rainbow: 'coin',
+    a7_s08_toast_wine: 'clink',
+    a7_s10_father_xo: 'clink',
+    a7_s10b_xo_hero: 'cheer'
+  };
+
+  const SCENE_MINIGAME = {
+    a2_s09_red_packet: 'door_rush',
+    a6_s06c_signing_cert: 'photo_snap',
+    a7_s02b_rainbow: 'rainbow_toss'
+  };
+
+  function getSceneBgmTrack(sceneId) {
+    if (BGM_SCENES.ceremony_march.indexOf(sceneId) !== -1) return 'ceremony_march';
+    if (BGM_SCENES.banquet_intro.indexOf(sceneId) !== -1) return 'banquet_intro';
+    return null;
+  }
+
+  function resolveEndingText(text, state) {
+    if (typeof text !== 'string') return '';
+    const playerName = (state && state.playerName) || 'Jonathan';
+    const groomName = (state && state.groomName) || 'Toto';
+    return text
+      .replace(/\{player\}/g, playerName)
+      .replace(/新郎(?!房)/g, groomName);
+  }
+
   class WeddingUI {
     constructor(engine) {
       this.engine = engine;
@@ -21,6 +81,8 @@ window.WeddingGame = window.WeddingGame || {};
       this.autoTimer = null;
       this.selectedWebCharId = null;
       this.lastRenderedAct = null;
+      this.lastSfxSceneId = null;
+      this.minigameActive = false;
       this.actCardTimer = null;
 
       this.cacheElements();
@@ -88,9 +150,12 @@ window.WeddingGame = window.WeddingGame || {};
 
       this.endingBadge = document.getElementById('ending-badge');
       this.endingTitle = document.getElementById('ending-title');
+      this.endingTitles = document.getElementById('ending-titles');
+      this.endingCg = document.getElementById('ending-cg');
       this.endingSummary = document.getElementById('ending-summary');
       this.endingEpilogue = document.getElementById('ending-epilogue');
       this.endingStats = document.getElementById('ending-stats');
+      this.btnEndingShare = document.getElementById('btn-ending-share');
       this.btnEndingRestart = document.getElementById('btn-ending-restart');
       this.btnEndingGallery = document.getElementById('btn-ending-gallery');
       this.btnEndingTitle = document.getElementById('btn-ending-title');
@@ -100,7 +165,10 @@ window.WeddingGame = window.WeddingGame || {};
       this.titleScreen.classList.toggle('active', name === 'title');
       this.gameScreen.classList.toggle('active', name === 'game');
       this.endingScreen.classList.toggle('active', name === 'ending');
-      if (name !== 'game') this.stopAuto();
+      if (name !== 'game') {
+        this.stopAuto();
+        WG.AUDIO.stopBgm();
+      }
     }
 
     refreshContinueButton() {
@@ -120,6 +188,12 @@ window.WeddingGame = window.WeddingGame || {};
         this.actBadge.textContent = scene.actTitle || '';
         this.sceneBadge.textContent = scene.sceneTitle || '';
         this.renderActProgress(scene.act || 1);
+      }
+
+      if (this.btnLog) {
+        const blockLog = Boolean(scene && NO_LOG_SCENES.indexOf(scene.id) !== -1);
+        this.btnLog.disabled = blockLog;
+        this.btnLog.title = blockLog ? '記憶考驗中暫停查看紀錄' : '';
       }
 
       const items = [
@@ -247,6 +321,14 @@ window.WeddingGame = window.WeddingGame || {};
 
       this.renderAmbient(scene.bg);
       this.renderStatEffects();
+      WG.AUDIO.playBgm(getSceneBgmTrack(scene.id));
+      if (this.lastSfxSceneId !== scene.id) {
+        this.lastSfxSceneId = scene.id;
+        const sfxName = SCENE_SFX[scene.id];
+        if (sfxName && typeof WG.AUDIO[sfxName] === 'function') {
+          WG.AUDIO[sfxName]();
+        }
+      }
 
       if (this.lastRenderedAct !== scene.act) {
         this.lastRenderedAct = scene.act;
@@ -337,7 +419,7 @@ window.WeddingGame = window.WeddingGame || {};
         this.dialogueBox.dataset.camp = 'groomsmen';
       } else if (line.speaker === 'groom') {
         const ch = WG.CHARACTERS[line.speaker];
-        this.speakerName.textContent = this.engine.state.groomName || (ch ? ch.name : '新郎');
+        this.speakerName.textContent = this.engine.state.groomName || (ch ? ch.name : 'Toto');
         this.speakerRole.textContent = '';
         this.dialogueBox.dataset.camp = ch ? ch.camp : 'couple';
       } else {
@@ -395,16 +477,20 @@ window.WeddingGame = window.WeddingGame || {};
       this.stopAuto();
       this.choicesContainer.innerHTML = '';
       choices.forEach((c, idx) => {
+        const staminaLocked = typeof c.minStamina === 'number' && this.engine.state.stats.stamina < c.minStamina;
         const btn = document.createElement('button');
-        btn.className = 'choice-btn';
+        btn.className = 'choice-btn' + (staminaLocked ? ' is-disabled' : '');
+        if (staminaLocked) btn.disabled = true;
         btn.innerHTML =
           '<span class="choice-num">' + (idx + 1) + '</span>' +
           '<span class="choice-main">' +
             '<span class="choice-label">' + c.label + '</span>' +
+            (staminaLocked ? '<span class="choice-lock">體力不足，頂唔順啦⋯</span>' : '') +
             (c.hint ? '<span class="choice-hint">' + c.hint + '</span>' : '') +
           '</span>';
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
+          if (staminaLocked) return;
           WG.AUDIO.choice();
           const res = this.engine.choose(idx);
           if (!res) return;
@@ -420,14 +506,34 @@ window.WeddingGame = window.WeddingGame || {};
       this.choicesContainer.classList.remove('hidden');
     }
 
-    handleAdvance() {
+    async handleAdvance() {
       if (!this.gameScreen.classList.contains('active')) return;
       if (!this.modalOverlay.classList.contains('hidden')) return;
       if (!this.choicesContainer.classList.contains('hidden')) return;
+      if (this.minigameActive) return;
 
       if (this.isTyping) {
         this.finishTyping();
         return;
+      }
+
+      // Check 5-second wedding micro-game on final line of mapped scene (once per run)
+      const scene = this.engine.getCurrentScene();
+      if (scene && this.engine.state.lineIndex >= (scene.lines ? scene.lines.length - 1 : 0)) {
+        const mgId = SCENE_MINIGAME[scene.id];
+        const doneFlag = 'mgDone_' + scene.id;
+        if (mgId && WG.MINIGAMES && !this.engine.state.flags[doneFlag]) {
+          this.minigameActive = true;
+          this.stopAuto();
+          const mgRes = await WG.MINIGAMES.play(mgId, this.stage, WG.AUDIO);
+          this.engine.state.flags[doneFlag] = true;
+          this.minigameActive = false;
+          if (mgRes && (mgRes.effects || mgRes.flags)) {
+            const report = this.engine.applyBonus({ effects: mgRes.effects, flags: mgRes.flags });
+            this.renderHUD();
+            this.showReportEffects(report);
+          }
+        }
       }
 
       WG.AUDIO.click();
@@ -500,19 +606,35 @@ window.WeddingGame = window.WeddingGame || {};
     }
 
     showEnding(ending) {
+      this.currentEnding = ending;
       this.stopAuto();
+      WG.AUDIO.stopBgm();
       WG.AUDIO.ending();
       WG.STORAGE.recordEnding(ending.id);
-
-      this.endingBadge.textContent = ending.badge;
-      this.endingBadge.style.backgroundColor = ending.accent;
-      this.endingTitle.textContent = ending.title;
-      this.endingSummary.textContent = ending.summary;
-      this.endingEpilogue.textContent = ending.epilogue;
 
       const s = this.engine.state;
       const gallery = WG.STORAGE.getGallery();
       const unlockedCount = Object.keys(gallery).length;
+
+      this.endingBadge.textContent = ending.badge;
+      this.endingBadge.style.backgroundColor = ending.accent;
+      this.endingTitle.textContent = resolveEndingText(ending.title, s);
+      if (this.endingTitles) {
+        const titles = WG.evaluateTitles ? WG.evaluateTitles(s) : [];
+        this.endingTitles.innerHTML = titles.map((t) => '<span class="title-pill">' + t.label + '</span>').join('');
+      }
+      if (this.endingCg) {
+        if (ending.image) {
+          this.endingCg.src = ending.image;
+          this.endingCg.classList.remove('hidden');
+          this.endingCg.onerror = () => this.endingCg.classList.add('hidden');
+        } else {
+          this.endingCg.removeAttribute('src');
+          this.endingCg.classList.add('hidden');
+        }
+      }
+      this.endingSummary.textContent = resolveEndingText(ending.summary, s);
+      this.endingEpilogue.textContent = resolveEndingText(ending.epilogue, s);
 
       this.endingStats.innerHTML =
         '<div class="end-stat"><span>兄弟友誼值</span><strong>' + s.stats.brotherhood + '</strong></div>' +
@@ -520,7 +642,7 @@ window.WeddingGame = window.WeddingGame || {};
         '<div class="end-stat"><span>剩餘體力</span><strong>' + s.stats.stamina + '</strong></div>' +
         (s.unlocked.heartbeat ? '<div class="end-stat"><span>心動值</span><strong>' + s.stats.heartbeat + '</strong></div>' : '') +
         (s.unlocked.drunk ? '<div class="end-stat"><span>醉意值</span><strong>' + s.stats.drunk + '</strong></div>' : '') +
-        '<div class="end-stat"><span>新郎不滿（揭曉）</span><strong>' + s.hidden.groomDissatisfaction + '</strong></div>' +
+        '<div class="end-stat"><span>' + (s.groomName || 'Toto') + '不滿（揭曉）</span><strong>' + s.hidden.groomDissatisfaction + '</strong></div>' +
         '<div class="end-stat"><span>姊妹印象（揭曉）</span><strong>' + s.hidden.bridesmaidImpression + '</strong></div>' +
         '<div class="end-stat"><span>結局圖鑑進度</span><strong>' + unlockedCount + ' / ' + WG.ENDINGS.length + '</strong></div>';
 
@@ -538,6 +660,8 @@ window.WeddingGame = window.WeddingGame || {};
     }
 
     openBacklog() {
+      const scene = this.engine.getCurrentScene();
+      if (scene && NO_LOG_SCENES.indexOf(scene.id) !== -1) return;
       const history = this.engine.state.history;
       if (!history.length) {
         this.openModal('對話紀錄', '<p class="empty-msg">未有對話紀錄。</p>');
@@ -675,8 +799,12 @@ window.WeddingGame = window.WeddingGame || {};
         '<p class="gallery-progress">已解鎖：<strong>' + unlockedCount + ' / ' + WG.ENDINGS.length + '</strong></p>' +
         '<div class="gallery-grid">' + WG.ENDINGS.map((e) => {
           const got = Boolean(gallery[e.id]);
+          const thumbHtml = got && e.image
+            ? '<img class="gallery-thumb" src="' + e.image + '" alt="' + e.title + '" />'
+            : '<div class="gallery-thumb-locked">' + (got ? '★' : '？') + '</div>';
           return (
             '<div class="gallery-card ' + (got ? 'unlocked' : 'locked') + '">' +
+              thumbHtml +
               '<div class="gallery-badge" style="background:' + (got ? e.accent : '#9aa3ad') + '">' + (got ? e.badge : '未解鎖') + '</div>' +
               '<h4>' + (got ? e.title : '？？？') + '</h4>' +
               '<p>' + (got ? e.summary : '繼續唔同嘅選擇去發掘呢個結局。') + '</p>' +
@@ -684,6 +812,388 @@ window.WeddingGame = window.WeddingGame || {};
           );
         }).join('') + '</div>';
       this.openModal('結局圖鑑（9 大結局）', html);
+    }
+
+    wrapCanvasText(ctx, text, maxWidth) {
+      const noLineStart = '。，、！？：；」』）》】…';
+      const lines = [];
+      let current = '';
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (ch === '\n') {
+          lines.push(current);
+          current = '';
+          continue;
+        }
+        const test = current + ch;
+        if (ctx.measureText(test).width > maxWidth && current.length > 0) {
+          if (noLineStart.indexOf(ch) !== -1) {
+            current = test;
+            lines.push(current);
+            current = '';
+          } else {
+            lines.push(current);
+            current = ch;
+          }
+        } else {
+          current = test;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    loadImageForCanvas(src) {
+      return new Promise((resolve) => {
+        if (!src) {
+          resolve(null);
+          return;
+        }
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    buildEndingStoryCanvas(ending, state, cgImg) {
+      const W = 1080;
+      const H = 1920;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      const fontFamily = '"Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif';
+
+      // Background gradient (Ivory Veil -> Champagne Oatmeal)
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, '#FAF7F2');
+      bgGrad.addColorStop(0.55, '#F1EAE0');
+      bgGrad.addColorStop(1, '#E6DCCE');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Soft Sage & Blush radial washes
+      const sageGlow = ctx.createRadialGradient(180, 260, 40, 180, 260, 560);
+      sageGlow.addColorStop(0, 'rgba(126, 148, 134, 0.25)');
+      sageGlow.addColorStop(1, 'rgba(126, 148, 134, 0)');
+      ctx.fillStyle = sageGlow;
+      ctx.fillRect(0, 0, W, H);
+
+      const blushGlow = ctx.createRadialGradient(900, 1520, 40, 900, 1520, 620);
+      blushGlow.addColorStop(0, 'rgba(228, 180, 176, 0.32)');
+      blushGlow.addColorStop(1, 'rgba(228, 180, 176, 0)');
+      ctx.fillStyle = blushGlow;
+      ctx.fillRect(0, 0, W, H);
+
+      // Double Antique Gold frame
+      ctx.strokeStyle = 'rgba(201, 164, 92, 0.65)';
+      ctx.lineWidth = 4;
+      this.drawRoundRect(ctx, 44, 44, W - 88, H - 88, 36);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(201, 164, 92, 0.32)';
+      ctx.lineWidth = 2;
+      this.drawRoundRect(ctx, 64, 64, W - 128, H - 128, 28);
+      ctx.stroke();
+
+      // Header kicker
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#7A4E32';
+      ctx.font = '700 28px ' + fontFamily;
+      ctx.fillText('兄弟團大作戰', W / 2, 132);
+
+      ctx.fillStyle = '#8C827A';
+      ctx.font = '500 25px ' + fontFamily;
+      const groomName = state.groomName || 'Toto';
+      ctx.fillText(state.playerName + ' 出席 ' + groomName + ' 嘅大日子', W / 2, 174);
+
+      // Ending badge pill
+      ctx.font = '700 26px ' + fontFamily;
+      const badgeW = Math.max(240, ctx.measureText(ending.badge).width + 68);
+      const badgeX = (W - badgeW) / 2;
+      ctx.fillStyle = ending.accent || '#C9A45C';
+      this.drawRoundRect(ctx, badgeX, 204, badgeW, 54, 27);
+      ctx.fill();
+      ctx.fillStyle = '#FAF7F2';
+      ctx.fillText(ending.badge, W / 2, 240);
+
+      // Ending title
+      const resolvedTitle = resolveEndingText(ending.title, state);
+      ctx.fillStyle = '#3D312B';
+      ctx.font = '800 56px ' + fontFamily;
+      const titleLines = this.wrapCanvasText(ctx, resolvedTitle, W - 180);
+      let y = 322;
+      titleLines.forEach((line) => {
+        ctx.fillText(line, W / 2, y);
+        y += 66;
+      });
+
+      // Gold divider
+      ctx.strokeStyle = '#C9A45C';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 120, y - 38);
+      ctx.lineTo(W / 2 + 120, y - 38);
+      ctx.stroke();
+
+      // Ending CG Hero Frame (16:9 rounded card)
+      const cardX = 96;
+      const cardW = W - 192;
+      const cgY = cgImg ? 378 : y - 10;
+      const cgH = cgImg ? 500 : 0;
+
+      if (cgImg && cgImg.width && cgImg.height) {
+        ctx.save();
+        ctx.shadowColor = 'rgba(61, 49, 43, 0.24)';
+        ctx.shadowBlur = 24;
+        ctx.shadowOffsetY = 10;
+        ctx.fillStyle = '#3D312B';
+        this.drawRoundRect(ctx, cardX, cgY, cardW, cgH, 24);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        this.drawRoundRect(ctx, cardX, cgY, cardW, cgH, 24);
+        ctx.clip();
+        const scale = Math.max(cardW / cgImg.width, cgH / cgImg.height);
+        const sw = cgImg.width * scale;
+        const sh = cgImg.height * scale;
+        const dx = cardX + (cardW - sw) / 2;
+        const dy = cgY + (cgH - sh) / 2;
+        ctx.drawImage(cgImg, dx, dy, sw, sh);
+        ctx.restore();
+
+        ctx.strokeStyle = '#C9A45C';
+        ctx.lineWidth = 3;
+        this.drawRoundRect(ctx, cardX, cgY, cardW, cgH, 24);
+        ctx.stroke();
+      }
+
+      // Summary card
+      const cardTop = cgImg ? 906 : Math.max(y + 18, 430);
+      ctx.fillStyle = 'rgba(250, 247, 242, 0.90)';
+      ctx.strokeStyle = 'rgba(203, 191, 169, 0.85)';
+      ctx.lineWidth = 2;
+
+      ctx.font = '500 26px ' + fontFamily;
+      const sumLines = this.wrapCanvasText(ctx, resolveEndingText(ending.summary, state), cardW - 84);
+      ctx.font = '400 23px ' + fontFamily;
+      const epiLines = this.wrapCanvasText(ctx, resolveEndingText(ending.epilogue, state), cardW - 84);
+      const cardH = 44 + sumLines.length * 38 + 20 + epiLines.length * 34 + 38;
+
+      this.drawRoundRect(ctx, cardX, cardTop, cardW, cardH, 24);
+      ctx.fill();
+      ctx.stroke();
+
+      let ty = cardTop + 52;
+      ctx.fillStyle = '#3D312B';
+      ctx.font = '500 26px ' + fontFamily;
+      sumLines.forEach((line) => {
+        ctx.fillText(line, W / 2, ty);
+        ty += 38;
+      });
+
+      ty += 16;
+      ctx.fillStyle = '#7A4E32';
+      ctx.font = '400 23px ' + fontFamily;
+      epiLines.forEach((line) => {
+        ctx.fillText(line, W / 2, ty);
+        ty += 34;
+      });
+
+      // Stats panel
+      const sy = cardTop + cardH + 28;
+      ctx.fillStyle = 'rgba(61, 49, 43, 0.93)';
+      const statItems = [
+        { label: '兄弟友誼', val: state.stats.brotherhood, color: '#567282' },
+        { label: '婚禮順利', val: state.stats.smoothness, color: '#C9A45C' },
+        { label: '剩餘體力', val: state.stats.stamina, color: '#7E9486' }
+      ];
+      if (state.unlocked.heartbeat) {
+        statItems.push({ label: '心動值', val: state.stats.heartbeat, color: '#E4B4B0' });
+      }
+      if (state.unlocked.drunk) {
+        statItems.push({ label: '醉意值', val: state.stats.drunk, color: '#A42428' });
+      }
+      const rowStep = statItems.length >= 5 ? 58 : 66;
+      const statPanelH = 74 + statItems.length * rowStep + 62;
+      this.drawRoundRect(ctx, cardX, sy, cardW, statPanelH, 24);
+      ctx.fill();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#C9A45C';
+      ctx.font = '700 26px ' + fontFamily;
+      ctx.fillText('最終數值結算', W / 2, sy + 44);
+
+      let barY = sy + 82;
+      const barX = cardX + 50;
+      const barW = cardW - 100;
+      statItems.forEach((item) => {
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#FAF7F2';
+        ctx.font = '600 25px ' + fontFamily;
+        ctx.fillText(item.label, barX, barY);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#CBBFA9';
+        ctx.font = '700 25px ' + fontFamily;
+        ctx.fillText(String(item.val), barX + barW, barY);
+
+        const meterY = barY + 11;
+        ctx.fillStyle = 'rgba(250, 247, 242, 0.2)';
+        this.drawRoundRect(ctx, barX, meterY, barW, 15, 7);
+        ctx.fill();
+
+        const fillW = Math.max(0, Math.min(100, item.val)) / 100 * barW;
+        if (fillW > 0) {
+          ctx.fillStyle = item.color;
+          this.drawRoundRect(ctx, barX, meterY, fillW, 15, 7);
+          ctx.fill();
+        }
+        barY += rowStep;
+      });
+
+      // Revealed hidden stats row
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#E4B4B0';
+      ctx.font = '500 23px ' + fontFamily;
+      ctx.fillText(
+        groomName + '不滿（揭曉）：' + state.hidden.groomDissatisfaction + '　｜　姊妹印象（揭曉）：' + state.hidden.bridesmaidImpression,
+        W / 2,
+        barY + 24
+      );
+
+      // Unlocked Hidden Titles row (cleanly wraps into up to 2 rows above footer)
+      const titles = WG.evaluateTitles ? WG.evaluateTitles(state) : [];
+      if (titles.length > 0) {
+        ctx.font = '700 20px ' + fontFamily;
+        const padX = 20;
+        const gap = 12;
+        const rowGap = 8;
+        const pillH = 38;
+        const maxRowW = cardW;
+        const rows = [];
+        let curRow = [];
+        let curW = 0;
+
+        titles.forEach((t) => {
+          const pw = ctx.measureText(t.label).width + padX * 2;
+          const addW = curRow.length > 0 ? gap + pw : pw;
+          if (curRow.length > 0 && curW + addW > maxRowW) {
+            rows.push({ items: curRow, totalW: curW });
+            curRow = [{ label: t.label, pw }];
+            curW = pw;
+          } else {
+            curRow.push({ label: t.label, pw });
+            curW += addW;
+          }
+        });
+        if (curRow.length > 0) rows.push({ items: curRow, totalW: curW });
+
+        const totalBlockH = rows.length * pillH + (rows.length - 1) * rowGap;
+        let py = 1742 - totalBlockH;
+        rows.forEach((row) => {
+          let px = (W - row.totalW) / 2;
+          row.items.forEach((item) => {
+            ctx.fillStyle = '#F6E6BD';
+            ctx.strokeStyle = '#C9A45C';
+            ctx.lineWidth = 2;
+            this.drawRoundRect(ctx, px, py, item.pw, pillH, 19);
+            ctx.fill();
+            ctx.stroke();
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#3D312B';
+            ctx.fillText(item.label, px + item.pw / 2, py + 26);
+            px += item.pw + gap;
+          });
+          py += pillH + rowGap;
+        });
+      }
+
+      // Footer
+      const gallery = WG.STORAGE.getGallery();
+      const unlockedCount = Object.keys(gallery).length;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#3D312B';
+      ctx.font = '700 28px ' + fontFamily;
+      ctx.fillText('結局圖鑑解鎖：' + unlockedCount + ' / ' + WG.ENDINGS.length, W / 2, 1786);
+
+      ctx.fillStyle = '#8C827A';
+      ctx.font = '500 22px ' + fontFamily;
+      ctx.fillText('港式婚禮多場景分支視覺小說', W / 2, 1826);
+
+      return canvas;
+    }
+
+    async shareEndingStory() {
+      const ending = this.currentEnding;
+      if (!ending) return;
+      const cgSrc = (WG.ENDING_CG_DATA && WG.ENDING_CG_DATA[ending.id]) || ending.image || null;
+      const cgImg = await this.loadImageForCanvas(cgSrc);
+      let canvas = this.buildEndingStoryCanvas(ending, this.engine.state, cgImg);
+      const fileName = '兄弟團大作戰_' + ending.id + '_IGStory.png';
+      let dataUrl;
+      try {
+        dataUrl = canvas.toDataURL('image/png');
+      } catch (e) {
+        canvas = this.buildEndingStoryCanvas(ending, this.engine.state, null);
+        dataUrl = canvas.toDataURL('image/png');
+      }
+
+      // Auto-trigger download
+      const link = document.createElement('a');
+      link.download = fileName;
+      link.href = dataUrl;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      const html =
+        '<div class="share-preview-wrap">' +
+          '<img class="share-preview-img" src="' + dataUrl + '" alt="IG Story 分享圖" />' +
+          '<p class="share-preview-tip">已自動下載 1080×1920 PNG（可直接上傳到 IG Story）。</p>' +
+          '<div class="share-preview-actions">' +
+            '<a class="btn-primary" style="text-decoration:none" href="' + dataUrl + '" download="' + fileName + '">再次下載 PNG</a>' +
+            '<button class="btn-secondary" id="btn-native-share" style="display:none">系統分享</button>' +
+          '</div>' +
+        '</div>';
+
+      this.openModal('IG Story 分享圖預覽（1080 × 1920）', html);
+
+      if (navigator.share && canvas.toBlob) {
+        canvas.toBlob((blob) => {
+          if (!blob) return;
+          const file = new File([blob], fileName, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            const btn = document.getElementById('btn-native-share');
+            if (btn) {
+              btn.style.display = '';
+              btn.addEventListener('click', () => {
+                const resolvedTitle = resolveEndingText(ending.title, this.engine.state);
+                navigator.share({
+                  title: '兄弟團大作戰 — ' + resolvedTitle,
+                  text: '我玩《兄弟團大作戰》拎到【' + resolvedTitle + '】結局！',
+                  files: [file]
+                }).catch(() => {});
+              });
+            }
+          }
+        }, 'image/png');
+      }
     }
 
     toggleDebug() {

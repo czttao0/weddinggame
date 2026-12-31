@@ -12,8 +12,8 @@ window.WeddingGame = window.WeddingGame || {};
 
     ui.btnStart.addEventListener('click', () => {
       WG.AUDIO.choice();
-      const name = ui.playerNameInput.value.trim() || '阿傑';
-      const groomName = (ui.groomNameInput && ui.groomNameInput.value.trim()) || '新郎';
+      const name = ui.playerNameInput.value.trim() || 'Jonathan';
+      const groomName = (ui.groomNameInput && ui.groomNameInput.value.trim()) || 'Toto';
       const res = engine.newGame(name, groomName);
       ui.showScreen('game');
       ui.renderLine(res.report);
@@ -52,6 +52,9 @@ window.WeddingGame = window.WeddingGame || {};
     });
     ui.debugClose.addEventListener('click', () => ui.debugPanel.classList.add('hidden'));
 
+    if (ui.btnEndingShare) {
+      ui.btnEndingShare.addEventListener('click', () => ui.shareEndingStory());
+    }
     ui.btnEndingRestart.addEventListener('click', () => {
       WG.AUDIO.choice();
       const res = engine.newGame(engine.state.playerName, engine.state.groomName);
@@ -82,7 +85,7 @@ window.WeddingGame = window.WeddingGame || {};
         } else if (['1', '2', '3', '4'].indexOf(e.key) !== -1) {
           const idx = Number(e.key) - 1;
           const btns = ui.choicesContainer.querySelectorAll('.choice-btn');
-          if (!ui.choicesContainer.classList.contains('hidden') && btns[idx]) {
+          if (!ui.choicesContainer.classList.contains('hidden') && btns[idx] && !btns[idx].disabled) {
             btns[idx].click();
           }
         }

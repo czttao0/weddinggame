@@ -20,8 +20,8 @@ window.WeddingGame = window.WeddingGame || {};
     });
 
     return {
-      playerName: (playerName || '阿傑').trim() || '阿傑',
-      groomName: (groomName || '新郎').trim() || '新郎',
+      playerName: (playerName || 'Jonathan').trim() || 'Jonathan',
+      groomName: (groomName || 'Toto').trim() || 'Toto',
       currentSceneId: 'a1_s01_night_msg',
       lineIndex: 0,
       stats: {
@@ -86,6 +86,9 @@ window.WeddingGame = window.WeddingGame || {};
         const delta = payload.effects[key];
         if (!delta) return;
         if (SURFACE_KEYS.indexOf(key) !== -1) {
+          if (key === 'stamina' && delta < 0) {
+            state.flags.staminaSpent = (state.flags.staminaSpent || 0) + Math.abs(delta);
+          }
           state.stats[key] = clamp(state.stats[key] + delta, 0, 100);
           report.surfaceDeltas.push({ key, delta, value: state.stats[key] });
         } else if (SPECIAL_KEYS.indexOf(key) !== -1) {
@@ -118,6 +121,18 @@ window.WeddingGame = window.WeddingGame || {};
         if (f === 'momoChat' && payload.flags[f] === true) {
           state.flags.momoChats = (state.flags.momoChats || 0) + 1;
         }
+        if (f === 'sisterHelp' && payload.flags[f] === true) {
+          state.flags.sisterHelps = (state.flags.sisterHelps || 0) + 1;
+        }
+        if (f === 'broCare' && payload.flags[f] === true) {
+          state.flags.broCares = (state.flags.broCares || 0) + 1;
+        }
+        if (f === 'minigameWin' && payload.flags[f] === true) {
+          state.flags.minigameWins = (state.flags.minigameWins || 0) + 1;
+        }
+        if (f === 'minigameScoreAdd') {
+          state.flags.minigameScore = (state.flags.minigameScore || 0) + (Number(payload.flags[f]) || 0);
+        }
         state.flags[f] = payload.flags[f];
       });
     }
@@ -129,12 +144,12 @@ window.WeddingGame = window.WeddingGame || {};
     if (typeof text !== 'string') return '';
     return text
       .replace(/\{player\}/g, state.playerName)
-      .replace(/新郎(?!房)/g, state.groomName || '新郎');
+      .replace(/新郎(?!房)/g, state.groomName || 'Toto');
   }
 
   class WeddingEngine {
     constructor() {
-      this.state = createInitialState('阿傑', '新郎');
+      this.state = createInitialState('Jonathan', 'Toto');
       this.sceneEffectsApplied = {};
     }
 
@@ -218,7 +233,7 @@ window.WeddingGame = window.WeddingGame || {};
       const speakerName = line.speaker === 'protagonist'
         ? this.state.playerName
         : (line.speaker === 'groom'
-          ? (this.state.groomName || '新郎')
+          ? (this.state.groomName || 'Toto')
           : (charInfo ? charInfo.name : '旁白'));
       this.state.history.push({
         speakerName,
@@ -273,6 +288,9 @@ window.WeddingGame = window.WeddingGame || {};
       const choices = this.getVisibleChoices();
       const choice = choices[choiceIndex];
       if (!choice) return null;
+      if (typeof choice.minStamina === 'number' && this.state.stats.stamina < choice.minStamina) {
+        return null;
+      }
 
       this.state.history.push({
         speakerName: '你的選擇',
@@ -312,6 +330,10 @@ window.WeddingGame = window.WeddingGame || {};
     jumpToScene(sceneId) {
       delete this.sceneEffectsApplied[sceneId];
       return this.enterScene(sceneId);
+    }
+
+    applyBonus(payload) {
+      return applyEffects(this.state, payload);
     }
   }
 

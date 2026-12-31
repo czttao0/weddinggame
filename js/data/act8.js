@@ -43,6 +43,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       choices: [
         {
           label: '開住電話電筒爬低逐張枱底搵',
+          minStamina: 20,
           effects: { smoothness: 4, bridesmaidImpression: 8, stamina: -6 },
           affinity: { alexis: 8, onnie: 6 },
           next: 'a8_s03_final_hub'
@@ -74,10 +75,12 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       choices: [
         {
           label: '陪伴郎森留低搬埋最後一箱雜物',
+          flags: { broCare: true },
           next: 'a8_s04_sam_talk'
         },
         {
           label: '去酒店門口送就嚟返加拿大嘅阿軍',
+          flags: { broCare: true },
           next: 'a8_s04_ahgwan_talk'
         },
         {
@@ -87,6 +90,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
         },
         {
           label: '留低同成班兄弟圍埋吹水（Marcus／Gordon／新郎）',
+          flags: { broCare: true },
           next: 'a8_s04_bros_circle'
         },
         {

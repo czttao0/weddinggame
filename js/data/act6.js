@@ -113,20 +113,23 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       choices: [
         {
           label: '衝去控制室用自己電話駁藍牙救 BGM！',
-          effects: { smoothness: 6, stamina: -8, brotherhood: 3 },
+          minStamina: 25,
+          effects: { smoothness: 6, stamina: -14, brotherhood: 3, groomDissatisfaction: 6 },
           affinity: { sam: 8, onnie: 6 },
           next: 'a6_s03_fix_bgm'
         },
         {
           label: '幫手喺後台同新娘房之間狂搵結婚戒指盒！',
-          effects: { smoothness: 6, stamina: -10, groomDissatisfaction: -10 },
+          minStamina: 25,
+          effects: { smoothness: -5, bridesmaidImpression: 8, stamina: -14, groomDissatisfaction: -10 },
           affinity: { groom: 8, alexis: 6 },
           next: 'a6_s03_find_ring'
         },
         {
           label: '留低陪住新郎做深呼吸，交畀森同 Marcus 救場',
-          effects: { brotherhood: 6, smoothness: 2, groomDissatisfaction: -8, mood: 2 },
+          effects: { brotherhood: 8, smoothness: -6, groomDissatisfaction: -10, mood: 2 },
           affinity: { groom: 10, marcus: 6 },
+          flags: { broCare: true },
           next: 'a6_s03_calm_groom'
         }
       ]
@@ -140,8 +143,8 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       bg: 'ceremony_hall',
       chars: [{ id: 'sam', slot: 'center', emotion: 'happy' }],
       lines: [
-        { speaker: null, text: '你喺三十秒內用手機連上禮堂音響，剛好播到進場嗰段前奏，全場一啲都唔覺有出過事！' },
-        { speaker: 'sam', emotion: 'happy', text: '「正呀！我同時搵返個戒指盒啦，喺西裝袋內格。」' }
+        { speaker: null, text: '你喺三十秒內用手機連上禮堂音響，剛好播到進場嗰段前奏，但戒指盒遲咗兩分鐘先搵返，搞到新郎出晒冷汗！' },
+        { speaker: 'sam', emotion: 'happy', text: '「正呀！我終於搵返個戒指盒啦，喺西裝袋內格。」' }
       ],
       next: 'a6_s03b_gordon_mic_check'
     },
@@ -155,6 +158,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       chars: [{ id: 'alexis', slot: 'center', emotion: 'flustered' }],
       lines: [
         { speaker: null, text: '你喺化妝枱個紙袋底摸到個絨盒——原來係笨拙嘅 Alexis 驚唔見所以收得太入！' },
+        { speaker: null, text: '（但與此同時音響播咗三秒手機廣告，好彩 Marcus 即刻衝過去 cut 走。）' },
         { speaker: 'alexis', emotion: 'flustered', text: '「（嚇到眼眶紅晒）對唔住呀，好彩你搵到……」' }
       ],
       next: 'a6_s03b_gordon_mic_check'
@@ -168,7 +172,8 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       bg: 'ceremony_hall',
       chars: [{ id: 'groom', slot: 'center', emotion: 'happy' }],
       lines: [
-        { speaker: 'groom', emotion: 'happy', text: '「呼……好彩你喺度。頭先聽你講返我哋去旅行啲蝦碌嘢，嗰次好似仲緊張啲，而家個心突然定晒。」' }
+        { speaker: 'groom', emotion: 'happy', text: '「呼……好彩你喺度。頭先聽你講返我哋去旅行啲蝦碌嘢，嗰次好似仲緊張啲，而家個心突然定晒。」' },
+        { speaker: null, text: '（但門外森同 Onnie 自己兩邊撲火搵戒指兼救音響，差啲趕唔切開場，成個後台亂咗一陣。）' }
       ],
       next: 'a6_s03b_gordon_mic_check'
     },
@@ -392,6 +397,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
           label: '幫阿軍遞張紙巾，一齊安靜望住呢一刻',
           effects: { brotherhood: 4, mood: 4 },
           affinity: { ahgwan: 10 },
+          flags: { broCare: true },
           next: 'a6_s06b_kiss_cheers'
         }
       ]
@@ -521,6 +527,24 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
         { speaker: 'marcus', emotion: 'cool', text: '「恭喜大家熬過朝早同證婚。最後一關——晚宴擺酒同敬酒戰場，準備好個肝未？」' }
       ],
       effects: { stamina: -6 },
+      next: (state) => {
+        if (state.stats.stamina <= 25) return 'a6_s08b_fatigue_fumble';
+        return (state.affinity.sam || 0) >= 65 ? 'a6_s08c_sam_chat' : 'a6_s09_act6_end';
+      }
+    },
+
+    a6_s08b_fatigue_fumble: {
+      id: 'a6_s08b_fatigue_fumble',
+      act: 6,
+      actTitle: '第六幕・婚禮',
+      sceneTitle: '體力見底・合照差啲失足',
+      bg: 'ceremony_hall',
+      chars: [{ id: 'marcus', slot: 'center', emotion: 'cool' }],
+      lines: [
+        { speaker: null, text: '你跑足一日雙腳開始發軟，上台企位嗰陣差啲絆倒，仲連續眨眼搞到攝影師要補影多兩張！' },
+        { speaker: 'marcus', emotion: 'cool', text: '「（低聲扶住你）兄弟你塊面青晒喎，晚宴記得搵位抖下。」' }
+      ],
+      effects: { smoothness: -6, mood: -6 },
       next: (state) => ((state.affinity.sam || 0) >= 65 ? 'a6_s08c_sam_chat' : 'a6_s09_act6_end')
     },
 

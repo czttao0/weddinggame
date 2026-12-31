@@ -319,6 +319,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       choices: [
         {
           label: '幫手調位兼笑住安撫賓客',
+          minStamina: 25,
           effects: { smoothness: 4, bridesmaidImpression: 6, stamina: -6 },
           affinity: { onnie: 6 },
           next: 'a7_s03b_gordon_abbie_table'
@@ -447,6 +448,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
         },
         {
           label: '留低喺兄弟枱繼續吹水',
+          flags: { broCare: true },
           next: 'a7_s05c_chat_bros'
         }
       ]
@@ -557,10 +559,28 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
         { speaker: 'groom', emotion: 'flustered', text: '「（眼神求救）靠你哋啦，唔好講黑歷史呀！」' }
       ],
       choices: [
-        { label: '自己頂硬上台真誠致辭', next: 'a7_s06b_speech_you' },
+        {
+          label: '自己頂硬上台真誠致辭',
+          next: (state) => ((state.stats.stamina < 40 || (state.unlocked.drunk && state.stats.drunk >= 35)) ? 'a7_s06b_speech_you_fail' : 'a7_s06b_speech_you')
+        },
         { label: '推金句王 Marcus 上台', next: 'a7_s06b_speech_marcus' },
         { label: '推 Gordon 上台自爆', next: 'a7_s06b_speech_gordon' }
       ]
+    },
+
+    a7_s06b_speech_you_fail: {
+      id: 'a7_s06b_speech_you_fail',
+      act: 7,
+      actTitle: '第七幕・晚宴',
+      sceneTitle: '狀態差仲頂硬上・致辭炒車！',
+      bg: 'banquet_stage',
+      chars: [{ id: 'groom', slot: 'center', emotion: 'flustered' }],
+      lines: [
+        { speaker: null, text: '你企上台已經攰到眼花兼腦袋轉唔郁，講嘢口窒窒仲唔小心超時，搞到台下有啲冷場……' },
+        { speaker: 'groom', emotion: 'flustered', text: '「（低聲打圓場）多謝兄弟……佢今日跑咗成日，講嘢開始亂啦。」' }
+      ],
+      effects: { smoothness: -8, groomDissatisfaction: 6, stamina: -6 },
+      next: 'a7_s07_second_march_in'
     },
 
     a7_s06b_speech_you: {
@@ -623,12 +643,54 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       lines: [
         { speaker: null, text: '換上晚裝嘅新娘挽住新郎進行切蛋糕儀式，下一個環節就係傳說中最恐怖嘅——逐枱敬酒戰場！' }
       ],
-      next: 'a7_s08_toast_wine'
+      next: (state) => (state.stats.stamina <= 30 ? 'a7_s07b_stamina_sos' : 'a7_s08_toast_wine')
     },
 
-    // =========================================================================
-    // 3. 敬酒戰場：真酒 vs 仿酒 ＋ 外父請飲 XO（10 場）
-    // =========================================================================
+    a7_s07b_stamina_sos: {
+      id: 'a7_s07b_stamina_sos',
+      act: 7,
+      actTitle: '第七幕・晚宴',
+      sceneTitle: '體力告急・後台求生抉擇！',
+      bg: 'banquet_hall',
+      chars: [{ id: 'sam', slot: 'center', emotion: 'neutral' }],
+      lines: [
+        { speaker: null, text: '準備開始逐枱敬酒，但你雙腳已經企到打震、眼前開始發黑……' },
+        { speaker: 'sam', emotion: 'neutral', text: '「喂，你臉色好差喎，要唔要匿埋後台坐陣？」' }
+      ],
+      choices: [
+        {
+          label: '硬頂落去唔抖，直接去敬酒戰場',
+          effects: { smoothness: 2 },
+          next: 'a7_s08_toast_wine'
+        },
+        {
+          label: '匿埋後台小休 5 分鐘',
+          effects: { stamina: 10, smoothness: -3 },
+          affinity: { onnie: -6 },
+          next: 'a7_s07c_rest_miss'
+        },
+        {
+          label: '匿埋後台小休 10 分鐘',
+          effects: { stamina: 15, smoothness: -6 },
+          affinity: { onnie: -6 },
+          next: 'a7_s07c_rest_miss'
+        }
+      ]
+    },
+
+    a7_s07c_rest_miss: {
+      id: 'a7_s07c_rest_miss',
+      act: 7,
+      actTitle: '第七幕・晚宴',
+      sceneTitle: '錯過幫手拎換衫袋',
+      bg: 'banquet_hall',
+      chars: [{ id: 'onnie', slot: 'center', emotion: 'angry' }],
+      lines: [
+        { speaker: 'onnie', emotion: 'angry', text: '「你去咗邊呀？頭先新娘換衫個袋冇人拎，我同 Alexis 搵到成身汗！」' },
+        { speaker: 'protagonist', text: '（……抖返少少氣，但錯過咗幫手嘅時機。）' }
+      ],
+      next: 'a7_s08_toast_wine'
+    },
     a7_s08_toast_wine: {
       id: 'a7_s08_toast_wine',
       act: 7,
@@ -685,8 +747,28 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       ],
       choices: [
         { label: '死撐：「呢隻係新出嘅無酒精特釀紅酒！」', next: 'a7_s08c_fake_bluff' },
-        { label: '老實承認：「我怕飲醉幫唔到新人執嘢呀！」', next: 'a7_s08c_fake_admit' }
+        { label: '老實承認：「我怕飲醉幫唔到新人執嘢呀！」', next: 'a7_s08c_fake_admit' },
+        {
+          label: '轉返真酒：「好啦好啦唔偷雞，即刻換返杯真紅酒！」',
+          effects: { brotherhood: 4, bridesmaidImpression: 4, drunk: 35, mood: 2 },
+          unlockHidden: 'drunk',
+          flags: { usedRealWine: true, usedFakeWine: false },
+          next: 'a7_s08c_switch_real_wine'
+        }
       ]
+    },
+
+    a7_s08c_switch_real_wine: {
+      id: 'a7_s08c_switch_real_wine',
+      act: 7,
+      actTitle: '第七幕・晚宴',
+      sceneTitle: '即時轉返真酒',
+      bg: 'banquet_hall',
+      chars: [{ id: 'jenny', slot: 'center', emotion: 'smug' }],
+      lines: [
+        { speaker: 'jenny', emotion: 'smug', text: '「咁先似樣嘛！算你識做，記住咪再偷雞！」' }
+      ],
+      next: 'a7_s09_table_toast_wave'
     },
 
     a7_s08c_fake_bluff: {
@@ -697,10 +779,10 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       bg: 'banquet_hall',
       chars: [{ id: 'jenny', slot: 'center', emotion: 'smug' }],
       lines: [
-        { speaker: 'jenny', emotion: 'smug', text: '「你當我傻㗎？算，陣間外父請嗰杯你走唔甩。」' }
+        { speaker: 'jenny', emotion: 'smug', text: '「你當我傻㗎？算，陣間波友枱同外父請嗰杯你走唔甩。」' }
       ],
       effects: { bridesmaidImpression: -6, brotherhood: -6 },
-      next: 'a7_s09_table_toast_wave'
+      next: 'a7_s09_fake_busted'
     },
 
     a7_s08c_fake_admit: {
@@ -715,7 +797,61 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       ],
       effects: { smoothness: 3, bridesmaidImpression: 4 },
       affinity: { onnie: 4 },
-      next: 'a7_s09_table_toast_wave'
+      next: 'a7_s09_fake_busted'
+    },
+
+    a7_s09_fake_busted: {
+      id: 'a7_s09_fake_busted',
+      act: 7,
+      actTitle: '第七幕・晚宴',
+      sceneTitle: '波友枱聞穿仿酒・起鬨罰飲！',
+      bg: 'banquet_hall',
+      chars: [
+        { id: 'groom', slot: 'left', emotion: 'flustered' },
+        { id: 'ahgwan', slot: 'right', emotion: 'happy' }
+      ],
+      lines: [
+        { speaker: null, text: '去到中學波友枱，舊隊友一聞就聞到你隻杯係烏龍茶，即刻全枱起鬨倒滿兩杯特調混合杯逼你飲！' }
+      ],
+      choices: [
+        {
+          label: '硬食罰飲賠罪：「好啦好啦我自罰！」',
+          effects: { brotherhood: 4, drunk: 35, stamina: -6 },
+          unlockHidden: 'drunk',
+          next: 'a7_s09b_fake_drink_reply'
+        },
+        {
+          label: '死都唔飲，笑住推開',
+          effects: { brotherhood: -12, groomDissatisfaction: 8 },
+          next: 'a7_s09b_fake_refuse_reply'
+        }
+      ]
+    },
+
+    a7_s09b_fake_drink_reply: {
+      id: 'a7_s09b_fake_drink_reply',
+      act: 7,
+      actTitle: '第七幕・晚宴',
+      sceneTitle: '全枱拍手・面紅上腦',
+      bg: 'banquet_hall',
+      chars: [{ id: 'ahgwan', slot: 'center', emotion: 'happy' }],
+      lines: [
+        { speaker: 'ahgwan', emotion: 'happy', text: '「（大笑）夠爽快！成枱波友幫你拍晒手，不過你塊面即刻紅晒喎！」' }
+      ],
+      next: 'a7_s10_father_xo'
+    },
+
+    a7_s09b_fake_refuse_reply: {
+      id: 'a7_s09b_fake_refuse_reply',
+      act: 7,
+      actTitle: '第七幕・晚宴',
+      sceneTitle: '被舊波友起鬨噓爆',
+      bg: 'banquet_hall',
+      chars: [{ id: 'groom', slot: 'center', emotion: 'flustered' }],
+      lines: [
+        { speaker: null, text: '成枱舊波友一齊噓咗一聲「唔夠義氣呀！」，新郎喺隔離唯有尷尬笑住打圓場。' }
+      ],
+      next: 'a7_s10_father_xo'
     },
 
     a7_s09_table_toast_wave: {
@@ -736,6 +872,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
           label: '幫新郎頂一半：「踢波輸波一齊罰，飲杯！」',
           effects: { brotherhood: 6, drunk: 20, stamina: -6, groomDissatisfaction: -8 },
           unlockHidden: 'drunk',
+          flags: { broCare: true },
           next: 'a7_s10_father_xo'
         },
         {
@@ -765,6 +902,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       choices: [
         {
           label: '硬食乾杯：「多謝世伯！祝新人百年好合！」',
+          minStamina: 20,
           effects: { smoothness: 5, groomDissatisfaction: -10, drunk: 55, stamina: -10, mood: 3 },
           unlockHidden: 'drunk',
           next: 'a7_s10b_xo_hero'
@@ -796,6 +934,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
         { speaker: null, text: '你一口乾晒成杯陳年 XO，條喉嚨即刻好似著咗火咁，外父笑到拍晒你膊頭大讚「夠爽快！」。' },
         { speaker: 'marcus', emotion: 'cool', text: '「能夠喺外父手上活落嚟，呢張婚禮 CV 好睇晒。」' }
       ],
+      flags: { xoHero: true },
       next: 'a7_s11_jenny_drunk'
     },
 
@@ -817,11 +956,81 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       id: 'a7_s10b_xo_polite',
       act: 7,
       actTitle: '第七幕・晚宴',
-      sceneTitle: '禮貌淺嚐・有少少冷場',
+      sceneTitle: '外父二次追擊！',
       bg: 'banquet_stage',
-      chars: [{ id: 'groom', slot: 'center', emotion: 'neutral' }],
+      chars: [{ id: 'groom', slot: 'center', emotion: 'flustered' }],
       lines: [
-        { speaker: null, text: '外父笑住點點頭，但氣氛明顯靜咗兩秒。你暗暗鬆一口氣，繼續準備下一輪。' }
+        { speaker: null, text: '你以為抿一細啖就過到關，點知外父笑住又幫你斟滿晒：「後生仔唔畀面世伯呀？飲完呢杯先準走！」' },
+        { speaker: 'protagonist', text: '（婚禮順利度已經扣咗一截……今次點揀好？）' }
+      ],
+      choices: [
+        {
+          label: '外父睇怕都好難推，唯有硬食乾杯',
+          minStamina: 20,
+          effects: { smoothness: 8, groomDissatisfaction: -8, drunk: 55, stamina: -12, mood: 2 },
+          unlockHidden: 'drunk',
+          next: 'a7_s10b_xo_hero'
+        },
+        {
+          label: '都知新郎好忙，但佢最易幫口解圍',
+          effects: { smoothness: -8, groomDissatisfaction: 12 },
+          next: 'a7_s10c_xo_groom_save'
+        },
+        {
+          label: '阿軍同森都好唔飲得，但都幫手頂到一半掛',
+          effects: { drunk: 25, brotherhood: -10 },
+          unlockHidden: 'drunk',
+          affinity: { ahgwan: -6, sam: -6 },
+          next: 'a7_s10c_xo_bros_split'
+        },
+        {
+          label: 'Gordon 好易發酒瘟但都叫飲開酒，搵佢幫手一定頂晒嘅',
+          effects: { smoothness: -10 },
+          affinity: { gordon: -6 },
+          next: 'a7_s10c_xo_gordon_chaos'
+        }
+      ]
+    },
+
+    a7_s10c_xo_groom_save: {
+      id: 'a7_s10c_xo_groom_save',
+      act: 7,
+      actTitle: '第七幕・晚宴',
+      sceneTitle: '新郎硬頭皮幫你解圍',
+      bg: 'banquet_stage',
+      chars: [{ id: 'groom', slot: 'center', emotion: 'angry' }],
+      lines: [
+        { speaker: 'groom', emotion: 'angry', text: '「（轉頭低聲）外父已經夠醉，我仲要照顧晒全場……下次唔好拉我落水啦。」' }
+      ],
+      next: 'a7_s11_jenny_drunk'
+    },
+
+    a7_s10c_xo_bros_split: {
+      id: 'a7_s10c_xo_bros_split',
+      act: 7,
+      actTitle: '第七幕・晚宴',
+      sceneTitle: '阿軍同森勉強幫手分半',
+      bg: 'banquet_stage',
+      chars: [
+        { id: 'ahgwan', slot: 'left', emotion: 'sad' },
+        { id: 'sam', slot: 'right', emotion: 'flustered' }
+      ],
+      lines: [
+        { speaker: 'ahgwan', emotion: 'sad', text: '「（飲到皺晒眉）……幫你頂一啖算夠義氣啦，我哋真係唔飲得㗎。」' }
+      ],
+      next: 'a7_s11_jenny_drunk'
+    },
+
+    a7_s10c_xo_gordon_chaos: {
+      id: 'a7_s10c_xo_gordon_chaos',
+      act: 7,
+      actTitle: '第七幕・晚宴',
+      sceneTitle: 'Gordon 飲醉即時發酒瘟！',
+      bg: 'banquet_stage',
+      chars: [{ id: 'gordon', slot: 'center', emotion: 'drunk' }],
+      lines: [
+        { speaker: 'gordon', emotion: 'drunk', text: '「世伯！你個女嫁錯人喇——不如考慮下——（即刻被 Marcus 撳住把口拖走）」' },
+        { speaker: null, text: '主家席靜足三秒，成場賓客都嚇呆咗！' }
       ],
       next: 'a7_s11_jenny_drunk'
     },
@@ -847,6 +1056,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
       choices: [
         {
           label: '即刻衝上去遞杯蜜糖水兼幫 Onnie 拉走 Jenny',
+          minStamina: 25,
           effects: { smoothness: 5, bridesmaidImpression: 10, stamina: -6 },
           affinity: { onnie: 10, jenny: 4 },
           next: 'a7_s11b_jenny_saved'
@@ -940,6 +1150,7 @@ window.WeddingGame.SCENES = window.WeddingGame.SCENES || {};
           label: '即刻拉開 Gordon 救兄弟一命：「Abbie 傾計都係咁望住你呢邊呀！」',
           effects: { brotherhood: 4, bridesmaidImpression: 10, smoothness: 4 },
           affinity: { gordon: 6, onnie: 6 },
+          flags: { broCare: true },
           next: 'a7_s12c_gordon_saved'
         },
         {
