@@ -483,7 +483,7 @@ flowchart TD
 
 ---
 
-## 2.7 第七幕・晚宴（共 57 場・act7.js）
+## 2.7 第七幕・晚宴（共 58 場・act7.js）
 
 ```mermaid
 flowchart TD
@@ -520,6 +520,7 @@ flowchart TD
     a7_s08_toast_wine["a7_s08_toast_wine｜敬酒前・真酒定仿酒？"]
     a7_s08b_real_wine["a7_s08b_real_wine｜真酒落肚・酒意開始上腦"]
     a7_s08b_fake_wine_jenny["a7_s08b_fake_wine_jenny｜Jenny 嗅到陣烏龍茶味！"]
+    a7_s08c_switch_real_wine["a7_s08c_switch_real_wine｜即時轉返真酒"]
     a7_s08c_fake_bluff["a7_s08c_fake_bluff｜死撐被笑到面紅｜「姊妹印象(隱)-6 兄弟-6」"]
     a7_s08c_fake_admit["a7_s08c_fake_admit｜意外獲得諒解｜「順利+3 姊妹印象(隱)+4 / 好感:Onnie+4」"]
     a7_s09_table_toast_wave["a7_s09_table_toast_wave｜波友枱伏擊・特調混合杯"]
@@ -600,6 +601,8 @@ flowchart TD
     a7_s08b_real_wine --> a7_s09_table_toast_wave
     a7_s08b_fake_wine_jenny -->|"1. 死撐：「呢隻係新出嘅無酒精特釀紅酒！」"| a7_s08c_fake_bluff
     a7_s08b_fake_wine_jenny -->|"2. 老實承認：「我怕飲醉幫唔到新人執嘢呀！」"| a7_s08c_fake_admit
+    a7_s08b_fake_wine_jenny -->|"3. 轉返真酒：「好啦好啦唔偷雞，即刻換返杯真紅酒！」 (解鎖:醉意 / 兄弟+4 姊妹印象(隱)+4 醉意+35 心情(隱)+2 / 旗:usedR…"| a7_s08c_switch_real_wine
+    a7_s08c_switch_real_wine --> a7_s09_table_toast_wave
     a7_s08c_fake_bluff --> a7_s09_table_toast_wave
     a7_s08c_fake_admit --> a7_s09_table_toast_wave
     a7_s09_table_toast_wave -->|"1. 幫新郎頂一半：「踢波輸波一齊罰，飲杯！」 (解鎖:醉意 / 兄弟+6 醉意+20 體力-6 新郎不滿(隱)-8)"| a7_s10_father_xo
