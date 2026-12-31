@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>兄弟團大作戰 — 港式婚禮視覺小說</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 標題畫面 -->
+    <section id="title-screen" class="screen active">
+      <div class="title-card">
+        <div class="title-kicker">港式婚禮多場景分支視覺小說</div>
+        <h1>兄弟團大作戰</h1>
+        <p class="title-sub">
+          由較鬧鐘起身開始，接新娘、斟茶、食雪菜肉絲米、西九大風外拍、敬酒飲 XO，到深夜執拾。<br />
+          記住：你嘅每個選擇，都會改寫兄弟友誼、婚禮順利度，仲有隱藏喺背後嘅印象分！
+        </p>
+
+        <div class="name-row">
+          <label for="player-name-input">男主角名稱</label>
+          <input id="player-name-input" type="text" maxlength="10" value="阿傑" placeholder="輸入你的稱呼" />
+        </div>
+        <div class="name-row">
+          <label for="groom-name-input">新郎名稱</label>
+          <input id="groom-name-input" type="text" maxlength="10" value="新郎" placeholder="輸入新郎稱呼" />
+        </div>
+
+        <div class="title-actions">
+          <button id="btn-start" class="btn-primary">開始新婚禮</button>
+          <button id="btn-continue" class="btn-secondary">繼續遊戲</button>
+          <button id="btn-title-gallery" class="btn-ghost">結局圖鑑</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 主遊戲畫面 -->
+    <section id="game-screen" class="screen">
+      <header class="hud-bar">
+        <div class="hud-loc">
+          <span id="act-badge" class="act-badge">第一幕</span>
+          <span id="scene-badge" class="scene-badge">載入中</span>
+          <div id="act-progress" class="act-progress" aria-label="八幕進度"></div>
+        </div>
+        <div id="hud-stats" class="hud-stats"></div>
+      </header>
+
+      <main id="stage" class="stage">
+        <div id="stage-bg" class="stage-bg">
+          <div class="stage-bg-pattern"></div>
+          <div id="ambient-layer" class="ambient-layer"></div>
+          <div class="stage-bg-scrim"></div>
+          <div id="stage-bg-label" class="stage-bg-label"></div>
+        </div>
+
+        <div id="stat-vignette" class="stat-vignette"></div>
+
+        <div class="char-layer">
+          <div id="slot-left" class="char-slot"></div>
+          <div id="slot-center" class="char-slot"></div>
+          <div id="slot-right" class="char-slot"></div>
+        </div>
+
+        <div id="float-layer" class="float-layer"></div>
+        <div id="unlock-banner" class="unlock-banner"></div>
+
+        <div id="act-card" class="act-card hidden">
+          <div class="act-card-inner">
+            <span id="act-card-num" class="act-card-num">ACT 1</span>
+            <div class="act-card-line"></div>
+            <h2 id="act-card-title" class="act-card-title">兄弟團集合</h2>
+          </div>
+        </div>
+      </main>
+
+      <section class="bottom-area">
+        <div id="choices-container" class="choices-container hidden"></div>
+
+        <div id="dialogue-box" class="dialogue-box" data-camp="narrator">
+          <div class="speaker-row">
+            <span id="speaker-name" class="speaker-name">旁白</span>
+            <span id="speaker-role" class="speaker-role"></span>
+          </div>
+          <p id="dialogue-text" class="dialogue-text"></p>
+          <div id="next-indicator" class="next-indicator">▼ 點擊或按 Space 繼續</div>
+        </div>
+
+        <nav class="tool-bar">
+          <button id="btn-log" class="tool-btn">紀錄</button>
+          <button id="btn-save" class="tool-btn">存檔/讀檔</button>
+          <button id="btn-mute" class="tool-btn">音效開</button>
+        </nav>
+      </section>
+    </section>
+
+    <!-- 結局畫面 -->
+    <section id="ending-screen" class="screen">
+      <div class="ending-card">
+        <span id="ending-badge" class="ending-badge">結局</span>
+        <h2 id="ending-title">結局標題</h2>
+        <p id="ending-summary" class="ending-summary"></p>
+        <p id="ending-epilogue" class="ending-epilogue"></p>
+        <div id="ending-stats" class="ending-stats"></div>
+        <div class="title-actions">
+          <button id="btn-ending-restart" class="btn-primary">再玩一次</button>
+          <button id="btn-ending-gallery" class="btn-secondary">結局圖鑑</button>
+          <button id="btn-ending-title" class="btn-ghost">返回標題</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 通用彈出視窗 -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="modal-title">標題</h3>
+          <button id="modal-close" class="icon-close">✕</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- 作者測試面板（Ctrl+D） -->
+    <aside id="debug-panel" class="debug-panel hidden">
+      <div class="debug-head">
+        <span>作者測試面板 (Ctrl+D)</span>
+        <button id="debug-close" class="icon-close">✕</button>
+      </div>
+      <div id="debug-content" class="debug-content"></div>
+    </aside>
+  </div>
+
+  <!-- 依序載入（純全域命名空間，直接雙擊 index.html 即玩） -->
+  <script src="js/assets.js"></script>
+  <script src="js/data/characters.js"></script>
+  <script src="js/data/endings.js"></script>
+  <script src="js/data/act1.js"></script>
+  <script src="js/data/act2.js"></script>
+  <script src="js/data/act3.js"></script>
+  <script src="js/data/act4.js"></script>
+  <script src="js/data/act5.js"></script>
+  <script src="js/data/act6.js"></script>
+  <script src="js/data/act7.js"></script>
+  <script src="js/data/act8.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
