@@ -57,7 +57,7 @@ flowchart TD
     a1_s10_meet_diana["a1_s10_meet_diana｜走廊初遇・Diana"]
     a1_s10_diana_cold["a1_s10_diana_cold｜食咗一記高冷白眼"]
     a1_s11_meet_alexis_onnie["a1_s11_meet_alexis_onnie｜走廊初遇・Alexis、Onnie 與 Jenny"]
-    a1_s12_meet_momo["a1_s12_meet_momo｜走廊初遇・Momo 嘅反差｜「旗:momoChattrue」"]
+    a1_s12_meet_momo["a1_s12_meet_momo｜走廊初遇・Momo 嘅反差｜「旗:momoChattrue sisterHelptrue」"]
     a1_s12b_momo_reply["a1_s12b_momo_reply｜Momo 燦爛一笑"]
     a1_s13_groom_check["a1_s13_groom_check｜出發前・新郎私下對話"]
     a1_s13_groom_warm["a1_s13_groom_warm｜波友之間嘅真心話｜「兄弟+3 心情(隱)+3 新郎不滿(隱)-5 / 好感:新郎+8」"]
@@ -65,9 +65,9 @@ flowchart TD
     a1_s14_ahgwan_tip["a1_s14_ahgwan_tip｜阿軍嘅細心觀察｜「好感:阿軍+4」"]
     a1_s15_gear_check["a1_s15_gear_check｜出發前最後點齊裝備"]
     a1_s16_act1_end["a1_s16_act1_end｜第一幕完・殺去新娘房！"]
-    a1_s01_night_msg -->|"1. 5:45 鬧鐘（預計 6:30 出發・早到穩陣） (起始體力=70 / 心情(隱)+2 / 旗:arrival'early' alarm'5:4…"| a1_s02_lobby_check
+    a1_s01_night_msg -->|"1. 5:45 鬧鐘（預計 6:30 出發・早到穩陣） (起始體力=75 / 心情(隱)+2 / 旗:arrival'early' alarm'5:4…"| a1_s02_lobby_check
     a1_s01_night_msg -->|"2. 6:00 鬧鐘（預計 6:45 出發・時間啱啱好） (起始體力=80 / 心情(隱)+3 / 旗:arrival'ontime' alarm'6…"| a1_s02_lobby_check
-    a1_s01_night_msg -->|"3. 6:15 鬧鐘（預計 7:00 出發・博一博唔塞車） (起始體力=90 / 旗:arrival'bus_skip' alarm'6:15')"| a1_s02_lobby_check
+    a1_s01_night_msg -->|"3. 6:15 鬧鐘（預計 7:00 出發・博一博唔塞車） (起始體力=85 / 旗:arrival'bus_skip' alarm'6:15')"| a1_s02_lobby_check
     a1_s01_night_msg -->|"4. 6:30 鬧鐘（預計 7:00 趕出門・瞓盡佢！） (起始體力=100 / 旗:arrival'forgot_bowtie' alarm'6:3…"| a1_s02_lobby_check
     a1_s02_lobby_check -->|"1. 「唔該，712 號房！」 (心情(隱)+2 / 旗:lobbyCorrecttrue)"| a1_s02_lobby_right
     a1_s02_lobby_check -->|"2. 「應該係……721 號房？」 (姊妹印象(隱)-5 體力-5 心情(隱)-8 / 旗:lobbyCorrectfalse)"| a1_s02_lobby_wrong
@@ -84,7 +84,7 @@ flowchart TD
     a1_s03_early -->|"1. 幫森一齊點齊物資清單 (順利+3 兄弟+4 體力-5 新郎不滿(隱)-5 / 好感:森+10)"| a1_s04b_mcdonalds
     a1_s03_early -->|"2. 同阿軍傾計敘舊，問佢返香港習唔習慣 (兄弟+4 心情(隱)+3 新郎不滿(隱)-3 / 好感:阿軍+10 / 旗:chattedAhgwanEa…"| a1_s04b_mcdonalds
     a1_s04_ontime --> a1_s04b_mcdonalds
-    a1_s04b_mcdonalds -->|"1. 自動請纓幫森拎早餐落去畀姊妹 (姊妹印象(隱)+8 體力-4 順利+2 / 好感:森+6 Onnie+5 Momo+5)"| a1_s04c_mcd_sisters
+    a1_s04b_mcdonalds -->|"1. 自動請纓幫森拎早餐落去畀姊妹 (姊妹印象(隱)+8 體力-4 順利+2 / 好感:森+6 Onnie+5 Momo+5 / 旗:sisterHe…"| a1_s04c_mcd_sisters
     a1_s04b_mcdonalds -->|"2. 自己先食個豬柳蛋漢堡回氣 (體力+8 心情(隱)+2)"| a1_s04c_mcd_eat
     a1_s04c_mcd_sisters --> a1_s07_room712_intro
     a1_s04c_mcd_eat --> a1_s07_room712_intro
@@ -94,7 +94,7 @@ flowchart TD
     a1_s06_forgot_bowtie -->|"3. 提議「不如所有兄弟一齊唔戴煲呔」 (新郎不滿(隱)+25 兄弟-21 / 旗:bowtieChoice'nobody_wears')"| a1_s06_bowtie_resolve
     a1_s06_bowtie_resolve --> a1_s07_room712_intro
     a1_s07_room712_intro --> a1_s08_gordon_vs_sam
-    a1_s08_gordon_vs_sam -->|"1. 即刻行埋去：「森，我同你一齊搬！」 (體力-8 兄弟+6 順利+3 心情(隱)+2 / 好感:森+12 Gordon-3 / 旗:helpedS…"| a1_s08b_carry_sam
+    a1_s08_gordon_vs_sam -->|"1. 即刻行埋去：「森，我同你一齊搬！」 (體力-14 兄弟+6 順利+3 心情(隱)+2 / 好感:森+12 Gordon-3 / 旗:helped…"| a1_s08b_carry_sam
     a1_s08_gordon_vs_sam -->|"2. 用 Marcus 式話術氹 Gordon：「啲姊妹最鍾意大隻搬重嘢嘅男人喎。」 (順利+3 兄弟+3 心情(隱)+2 / 好感:Marcus-5…"| a1_s08b_carry_gordon
     a1_s08_gordon_vs_sam -->|"3. 扮睇手機置身事外，慳返啲體力 (兄弟-11 順利-8 新郎不滿(隱)+6 / 好感:森-10 阿軍-5)"| a1_s08b_carry_skip
     a1_s08b_carry_sam --> a1_s09_corridor_choice
@@ -103,7 +103,7 @@ flowchart TD
     a1_s09_corridor_choice -->|"1. 行去左邊：高冷美人 Diana 獨自喺𨋢口睇住一堆重袋"| a1_s10_meet_diana
     a1_s09_corridor_choice -->|"2. 行去中間：Alexis 好似跌晒一地花瓣"| a1_s11_meet_alexis_onnie
     a1_s09_corridor_choice -->|"3. 行去右邊：氣氛擔當 Momo 自己一個企喺窗邊發呆"| a1_s12_meet_momo
-    a1_s10_meet_diana -->|"1. 正正經經幫手拎：「冇問題，我即刻幫你送過去。」 (姊妹印象(隱)+10 順利+3 體力-5 心動+5 / 好感:Diana+8)"| a1_s13_groom_check
+    a1_s10_meet_diana -->|"1. 正正經經幫手拎：「冇問題，我即刻幫你送過去。」 (姊妹印象(隱)+10 順利+3 體力-5 心動+5 / 好感:Diana+8 / 旗:sist…"| a1_s13_groom_check
     a1_s10_meet_diana -->|"2. 忍唔住撩佢兩句：「我係兄弟團之{player}，而家即刻幫靚靚姊妹送花先！」 (姊妹印象(隱)-15 心情(隱)+5 / 好感:Diana-12…"| a1_s10_diana_cold
     a1_s10_diana_cold --> a1_s13_groom_check
     a1_s11_meet_alexis_onnie -->|"1. 踎低默默幫 Alexis 執返花瓣，唔好理兩個鬧交 (姊妹印象(隱)+10 順利+3 體力-5 心情(隱)+2 心動+5 / 好感:Alexis…"| a1_s13_groom_check
@@ -123,7 +123,7 @@ flowchart TD
 
 ---
 
-## 2.2 第二幕・接新娘（共 23 場・act2.js）
+## 2.2 第二幕・接新娘（共 26 場・act2.js）
 
 ```mermaid
 flowchart TD
@@ -132,7 +132,8 @@ flowchart TD
     a2_s02_door_standoff["a2_s02_door_standoff｜門口對峙・Momo 同 Jenny"]
     a2_s02b_stand_position["a2_s02b_stand_position｜玩遊戲前・你想企邊個位？"]
     a2_s03_game1_dance["a2_s03_game1_dance｜Game 1・女團舞挑戰"]
-    a2_s04_dance_hard["a2_s04_dance_hard｜爆汗神演出・姊妹團狂叫"]
+    a2_s04_dance_hard["a2_s04_dance_hard｜爆汗神演出・姊妹團狂叫｜「兄弟+6」"]
+    a2_s04_dance_steal_spotlight["a2_s04_dance_steal_spotlight｜C 位太搶鏡・Gordon 當場寸爆！｜「兄弟-10 新郎不滿(隱)+10 / 好感:Gordon-6 新郎-6」"]
     a2_s04_dance_mid["a2_s04_dance_mid｜穩陣過關・氣氛平穩"]
     a2_s04_dance_lazy["a2_s04_dance_lazy｜hea 跳被斷正"]
     a2_s04b_thirsty_choice["a2_s04b_thirsty_choice｜跳完舞好口渴・問邊個攞水？"]
@@ -147,6 +148,8 @@ flowchart TD
     a2_s07_quiz_beg["a2_s07_quiz_beg｜Alexis 偷畀提示！"]
     a2_s07_quiz_bluff["a2_s07_quiz_bluff｜「風筒」震撼全場"]
     a2_s08_onnie_jenny_clash["a2_s08_onnie_jenny_clash｜Onnie 同 Jenny 嘅暗湧"]
+    a2_s08b_groom_money["a2_s08b_groom_money｜新郎細聲黑面"]
+    a2_s08b_bargain_cold["a2_s08b_bargain_cold｜姊妹嫌孤寒"]
     a2_s09_red_packet["a2_s09_red_packet｜開門利是・好意頭成交"]
     a2_s10_door_open["a2_s10_door_open｜開門！新娘登場｜「心情(隱)+2 順利+2」"]
     a2_s11_act2_end["a2_s11_act2_end｜第二幕完・轉場斟茶"]
@@ -158,10 +161,12 @@ flowchart TD
     a2_s02b_stand_position -->|"1. 企最前排 C 位（近姊妹團，鏡頭最清晰） (姊妹印象(隱)+6 順利+2 體力-4 / 好感:Momo+4 Diana+3 / 旗:gamePo…"| a2_s03_game1_dance
     a2_s02b_stand_position -->|"2. 企新郎隔離（穩陣照應，方便隨時救場） (順利+3 兄弟+3 新郎不滿(隱)-4 / 好感:新郎+5 / 旗:gamePosition'middl…"| a2_s03_game1_dance
     a2_s02b_stand_position -->|"3. 縮去後排企森同阿軍隔離（低調省體力） (體力-2 兄弟+4 姊妹印象(隱)-4 / 好感:森+5 阿軍+4 / 旗:gamePosition'b…"| a2_s03_game1_dance
-    a2_s03_game1_dance -->|"1. 豁出去跳到爆汗！連表情管理都做足 (兄弟+6 姊妹印象(隱)+12 順利+4 體力-12 心情(隱)+3 / 好感:Onnie+6 Momo+8…"| a2_s04_dance_hard
+    a2_s03_game1_dance -->|"1. 豁出去跳到爆汗！連表情管理都做足 (姊妹印象(隱)+12 順利+4 體力-18 心情(隱)+3 / 好感:Onnie+6 Momo+8 新郎+4… (條件)"| a2_s04_dance_steal_spotlight
+    a2_s03_game1_dance -->|"1. 豁出去跳到爆汗！連表情管理都做足 (姊妹印象(隱)+12 順利+4 體力-18 心情(隱)+3 / 好感:Onnie+6 Momo+8 新郎+4… (條件)"| a2_s04_dance_hard
     a2_s03_game1_dance -->|"2. 正常配合跳齊基本動作（穩陣交差） (兄弟+3 姊妹印象(隱)+5 順利+3 體力-6 / 好感:Onnie+3 / 旗:danceEffort'…"| a2_s04_dance_mid
     a2_s03_game1_dance -->|"3. 企喺後排 hea 跳兼扮扭傷腳偷懶 (兄弟-11 姊妹印象(隱)-12 順利-10 新郎不滿(隱)+12 心情(隱)-6 / 好感:Jenny-…"| a2_s04_dance_lazy
     a2_s04_dance_hard --> a2_s04b_thirsty_choice
+    a2_s04_dance_steal_spotlight --> a2_s04b_thirsty_choice
     a2_s04_dance_mid --> a2_s04b_thirsty_choice
     a2_s04_dance_lazy --> a2_s04b_thirsty_choice
     a2_s04b_thirsty_choice -->|"1. 問企喺門邊嘅高冷美人 Diana 借水 (條件)"| a2_s04c_water_sister_cool
@@ -186,9 +191,12 @@ flowchart TD
     a2_s07_quiz_silent --> a2_s08_onnie_jenny_clash
     a2_s07_quiz_beg --> a2_s08_onnie_jenny_clash
     a2_s07_quiz_bluff --> a2_s08_onnie_jenny_clash
-    a2_s08_onnie_jenny_clash -->|"1. 順住 Onnie 講：「開門梗係要誠意，兄弟我哋加碼到 $3,888 好唔好？」 (順利+4 姊妹印象(隱)+6 / 好感:Onnie+10 J…"| a2_s09_red_packet
-    a2_s08_onnie_jenny_clash -->|"2. 沉默是金 (順利-8 兄弟+3 / 好感:Marcus+10)"| a2_s09_red_packet
-    a2_s08_onnie_jenny_clash -->|"3. 大叫：「開門、開門、開門！」 (兄弟+3 順利+2 姊妹印象(隱)-4)"| a2_s09_red_packet
+    a2_s08_onnie_jenny_clash -->|"1. 順住 Onnie 講：「開門梗係要誠意，兄弟我哋加碼到 $3,888 好唔好？」 (順利+4 姊妹印象(隱)+8 新郎不滿(隱)+10 兄弟-6…"| a2_s08b_groom_money
+    a2_s08_onnie_jenny_clash -->|"2. 企硬幫新郎講價：「$1,888 已經好意頭啦，大家唔好傷和氣！」 (兄弟+6 新郎不滿(隱)-6 姊妹印象(隱)-10 順利-4 / 好感:新郎…"| a2_s08b_bargain_cold
+    a2_s08_onnie_jenny_clash -->|"3. 沉默是金 (順利-8 兄弟+3 / 好感:Marcus+10)"| a2_s09_red_packet
+    a2_s08_onnie_jenny_clash -->|"4. 大叫：「開門、開門、開門！」 (兄弟+3 順利+2 姊妹印象(隱)-4)"| a2_s09_red_packet
+    a2_s08b_groom_money --> a2_s09_red_packet
+    a2_s08b_bargain_cold --> a2_s09_red_packet
     a2_s09_red_packet --> a2_s10_door_open
     a2_s10_door_open --> a2_s11_act2_end
     a2_s11_act2_end --> a3_s01_tea_arrive
@@ -196,7 +204,7 @@ flowchart TD
 
 ---
 
-## 2.3 第三幕・長輩斟茶（共 28 場・act3.js）
+## 2.3 第三幕・長輩斟茶（共 31 場・act3.js）
 
 ```mermaid
 flowchart TD
@@ -212,13 +220,16 @@ flowchart TD
     a3_s04c_label_momo["a3_s04c_label_momo｜Momo 讚你眼利"]
     a3_s04c_label_jenny["a3_s04c_label_jenny｜Jenny 接過貼紙"]
     a3_s05_elder_questions["a3_s05_elder_questions｜長輩連環靈魂拷問"]
+    a3_s05b_elder_rush_backfire["a3_s05b_elder_rush_backfire｜催長輩反效果"]
     a3_s05b_elder_chok_cold["a3_s05b_elder_chok_cold｜姊妹集體零反應"]
     a3_s06_pantry_clash["a3_s06_pantry_clash｜茶水間門外・意外聽到"]
+    a3_s06b_pantry_jenny["a3_s06b_pantry_jenny｜被打斷嘅火藥味"]
+    a3_s06b_pantry_delay["a3_s06b_pantry_delay｜拖慢大合照流程"]
     a3_s06b_girls_school_secret["a3_s06b_girls_school_secret｜女校舊怨・暗湧嘅真相"]
     a3_s06c_tea_sister_hub["a3_s06c_tea_sister_hub｜斟茶空檔・幫邊位姊妹手？"]
-    a3_s06d_help_diana["a3_s06d_help_diana｜守住金飾盒・Diana 嘅微笑｜「順利+3 姊妹印象(隱)+6 心動+6 / 好感:Diana+10」"]
-    a3_s06d_help_alexis["a3_s06d_help_alexis｜整齊利是封・Alexis 大感激｜「順利+3 姊妹印象(隱)+6 心動+6 心情(隱)+3 / 好感:Alexis+10」"]
-    a3_s06d_help_momo["a3_s06d_help_momo｜花絮鏡頭・Momo 偷影返你｜「順利+2 姊妹印象(隱)+6 心動+6 心情(隱)+2 / 好感:Momo+10 / 旗:momoChattrue」"]
+    a3_s06d_help_diana["a3_s06d_help_diana｜守住金飾盒・Diana 嘅微笑｜「順利+3 姊妹印象(隱)+6 心動+6 / 好感:Diana+10 / 旗:sisterHelptrue」"]
+    a3_s06d_help_alexis["a3_s06d_help_alexis｜整齊利是封・Alexis 大感激｜「順利+3 姊妹印象(隱)+6 心動+6 心情(隱)+3 / 好感:Alexis+10 / 旗:sister…"]
+    a3_s06d_help_momo["a3_s06d_help_momo｜花絮鏡頭・Momo 偷影返你｜「順利+2 姊妹印象(隱)+6 心動+6 心情(隱)+2 / 好感:Momo+10 / 旗:momoChattrue…"]
     a3_s07_ahgwan_gate["a3_s07_ahgwan_gate｜短暫喘氣"]
     a3_s07_ahgwan_nostalgia["a3_s07_ahgwan_nostalgia｜窗邊・阿軍嘅真心話"]
     a3_s08_gordon_balcony["a3_s08_gordon_balcony｜露台・Gordon 偷懶自拍"]
@@ -229,7 +240,7 @@ flowchart TD
     a3_s09_cold["a3_s09_cold｜冷淡對待｜「心情(隱)-6」"]
     a3_s10_act3_end["a3_s10_act3_end｜第三幕完・終於有得食午飯！"]
     a3_s01_tea_arrive --> a3_s02_red_umbrella
-    a3_s02_red_umbrella -->|"1. 即刻自己衝落樓下搵紅傘 (體力-10 順利+5 兄弟+4 / 好感:森+8 新郎+4)"| a3_s03_alexis_tray_crisis
+    a3_s02_red_umbrella -->|"1. 即刻自己衝落樓下搵紅傘 (體力-15 順利+5 兄弟+4 / 好感:森+8 新郎+4)"| a3_s03_alexis_tray_crisis
     a3_s02_red_umbrella -->|"2. 留低幫手斟熱水，叫 Gordon 落去跑腿：「你跑得最快嘛！」 (順利+3 兄弟-7 / 好感:Gordon-10)"| a3_s03_alexis_tray_crisis
     a3_s02_red_umbrella -->|"3. 責怪阿森：「你唔係負責睇住啲物資咩？快啲去搵返把紅傘啦，我哋都唔知放喺邊。」 (順利-8 姊妹印象(隱)-10 兄弟-7 / 好感:森-10)"| a3_s03_alexis_tray_crisis
     a3_s03_alexis_tray_crisis -->|"1. 即刻幫 Alexis 接實茶盤，細聲講：「唔使驚。」 (姊妹印象(隱)+10 順利+5 體力-5 心情(隱)+2 心動+6 / 好感:Alexi…"| a3_s04_help_alexis
@@ -240,7 +251,7 @@ flowchart TD
     a3_s04_flirt_alexis --> a3_s04b_gold_label
     a3_s04b_gold_label -->|"1. 交畀 Alexis (順利+3 姊妹印象(隱)+4 / 好感:Alexis+8)"| a3_s04c_label_alexis
     a3_s04b_gold_label -->|"2. 交畀 Diana (順利+3 姊妹印象(隱)+4 / 好感:Diana+8)"| a3_s04c_label_diana
-    a3_s04b_gold_label -->|"3. 交畀 Momo (順利+2 姊妹印象(隱)+4 心動+4 / 好感:Momo+8 / 旗:momoChattrue)"| a3_s04c_label_momo
+    a3_s04b_gold_label -->|"3. 交畀 Momo (順利+2 姊妹印象(隱)+4 心動+4 / 好感:Momo+8 / 旗:momoChattrue sisterHelptrue)"| a3_s04c_label_momo
     a3_s04b_gold_label -->|"4. 交畀 Jenny (順利+2 姊妹印象(隱)+2 / 好感:Jenny+8)"| a3_s04c_label_jenny
     a3_s04c_label_alexis --> a3_s05_elder_questions
     a3_s04c_label_diana --> a3_s05_elder_questions
@@ -250,10 +261,14 @@ flowchart TD
     a3_s05_elder_questions -->|"2. 轉移火力指向隔離：「Gordon 準備求婚啦，問佢啦！」 (心情(隱)+3 兄弟-7 / 好感:Gordon-4)"| a3_s06_pantry_clash
     a3_s05_elder_questions -->|"3. 笑笑口敷衍過關：「哈哈…」 (順利+3 心情(隱)-3)"| a3_s06_pantry_clash
     a3_s05_elder_questions -->|"4. 乘機 chok 下姊妹感情狀態：「有無姊妹都係未拍拖呀，可以一齊過嚟答！」 (姊妹印象(隱)-20 心情(隱)+2)"| a3_s05b_elder_chok_cold
+    a3_s05_elder_questions -->|"5. 主動幫手維持秩序，催促三姨婆同親戚快啲排隊影相 (順利-8 新郎不滿(隱)+10 / 好感:新郎-6)"| a3_s05b_elder_rush_backfire
+    a3_s05b_elder_rush_backfire --> a3_s06_pantry_clash
     a3_s05b_elder_chok_cold --> a3_s06_pantry_clash
-    a3_s06_pantry_clash -->|"1. 輕輕敲門扮唔知：「兩位姊妹，新郎催影大合照啦！」 (順利+3 姊妹印象(隱)+6 / 好感:Onnie+6)"| a3_s06c_tea_sister_hub
-    a3_s06_pantry_clash -->|"2. 即刻退後兩步當無聽到 (心情(隱)+2)"| a3_s06c_tea_sister_hub
+    a3_s06_pantry_clash -->|"1. 輕輕敲門扮唔知：「兩位姊妹，新郎催影大合照啦！」 (順利+4 姊妹印象(隱)-4 / 好感:Onnie+6 Jenny-10)"| a3_s06b_pantry_jenny
+    a3_s06_pantry_clash -->|"2. 即刻退後兩步當無聽到 (順利-6 心情(隱)+2)"| a3_s06b_pantry_delay
     a3_s06_pantry_clash -->|"3. 繼續偷聽，了解更多詳情 (心情(隱)+2 / 旗:knowsGirlsSchoolSecrettrue)"| a3_s06b_girls_school_secret
+    a3_s06b_pantry_jenny --> a3_s06c_tea_sister_hub
+    a3_s06b_pantry_delay --> a3_s06c_tea_sister_hub
     a3_s06b_girls_school_secret --> a3_s06c_tea_sister_hub
     a3_s06c_tea_sister_hub -->|"1. 「條件」 幫高冷美人 Diana 睇住放滿龍鳳鈪嘅金飾盒"| a3_s06d_help_diana
     a3_s06c_tea_sister_hub -->|"2. 「條件」 幫 Alexis 按順序執齊長輩派嘅利是封"| a3_s06d_help_alexis
@@ -281,7 +296,7 @@ flowchart TD
 
 ---
 
-## 2.4 第四幕・午膳（共 23 場・act4.js）
+## 2.4 第四幕・午膳（共 24 場・act4.js）
 
 ```mermaid
 flowchart TD
@@ -292,6 +307,7 @@ flowchart TD
     a4_s01c_help_no["a4_s01c_help_no｜留喺新郎房攤一陣"]
     a4_s02_lunch_menu["a4_s02_lunch_menu｜新郎房・揀邊個飯盒？"]
     a4_s03_seat_hub["a4_s03_seat_hub｜新郎房・坐邊一邊食飯？"]
+    a4_s04_marcus_tease["a4_s04_marcus_tease｜兄弟暗寸・重色輕友｜「兄弟-8 新郎不滿(隱)+6」"]
     a4_s04_bro_table["a4_s04_bro_table｜兄弟吹水圈・踢波同八卦｜「兄弟+6 體力+4 心情(隱)+3 / 好感:阿軍+8 Marcus+6 Gordon+4」"]
     a4_s04_logistics_table["a4_s04_logistics_table｜後勤苦力組・邊食邊對 Run-down｜「順利+5 姊妹印象(隱)+6 體力-2 / 好感:森+10 Onnie+8」"]
     a4_s04_sister_pick["a4_s04_sister_pick｜揀一位姊妹傾計"]
@@ -309,7 +325,7 @@ flowchart TD
     a4_s09_pre_van_chat["a4_s09_pre_van_chat｜上旅遊巴前五分鐘"]
     a4_s10_act4_end["a4_s10_act4_end｜第四幕完・直衝西九文化區"]
     a4_s01_lunch_arrive --> a4_s01b_downstairs_help
-    a4_s01b_downstairs_help -->|"1. 「走！我陪你落樓下幫手搬上嚟！」 (體力-6 順利+4 兄弟+3 姊妹印象(隱)+6 心情(隱)+3 / 好感:森+8 Onnie+4 / 旗:…"| a4_s01c_help_yes
+    a4_s01b_downstairs_help -->|"1. 「走！我陪你落樓下幫手搬上嚟！」 (體力-12 順利+4 兄弟+3 姊妹印象(隱)+6 心情(隱)+3 / 好感:森+8 Onnie+4 / 旗…"| a4_s01c_help_yes
     a4_s01b_downstairs_help -->|"2. 「唔好意思，我喺房睇住啲嘢順便抖兩分鐘先……」 (體力+6 順利-6 新郎不滿(隱)+4 / 好感:森-4 / 旗:helpedLunchPic…"| a4_s01c_help_no
     a4_s01b_downstairs_help -->|"3. 推 Marcus 出去：「本身安排你嘅崗位就係體力勞動啦」 (兄弟-6 心情(隱)+2 / 好感:Marcus-8 / 旗:helpedLunc…"| a4_s01c_help_marcus
     a4_s01c_help_marcus --> a4_s02_lunch_menu
@@ -321,7 +337,9 @@ flowchart TD
     a4_s02_lunch_menu -->|"4. 三文治 (體力+5)"| a4_s03_seat_hub
     a4_s03_seat_hub -->|"1. 同兄弟團圍埋喺窗邊吹水（阿軍／Gordon／Marcus）"| a4_s04_bro_table
     a4_s03_seat_hub -->|"2. 企喺茶几邊同森／Onnie 邊食邊對下午西九 Run-down"| a4_s04_logistics_table
-    a4_s03_seat_hub -->|"3. 行去隔離張梳化，同嚟攞飯盒嘅姊妹傾計"| a4_s04_sister_pick
+    a4_s03_seat_hub -->|"3. 行去隔離張梳化，同嚟攞飯盒嘅姊妹傾計 (條件)"| a4_s04_marcus_tease
+    a4_s03_seat_hub -->|"3. 行去隔離張梳化，同嚟攞飯盒嘅姊妹傾計 (條件)"| a4_s04_sister_pick
+    a4_s04_marcus_tease --> a4_s04_sister_pick
     a4_s04_bro_table --> a4_s07_heartbeat_check
     a4_s04_logistics_table --> a4_s07_heartbeat_check
     a4_s04_sister_pick -->|"1. 同安靜睇手機嘅高冷美人 Diana 傾兩句"| a4_s04_sister_diana
@@ -349,12 +367,13 @@ flowchart TD
 
 ---
 
-## 2.5 第五幕・外拍（共 17 場・act5.js）
+## 2.5 第五幕・外拍（共 18 場・act5.js）
 
 ```mermaid
 flowchart TD
     a5_s01_wk_arrive["a5_s01_wk_arrive｜西九文化區・海濱草地"]
     a5_s02_wind_crisis["a5_s02_wind_crisis｜大風突襲・頭紗飛走危機！"]
+    a5_s02b_wind_coat_backfire["a5_s02b_wind_coat_backfire｜唔齊裝・吹到凍晒"]
     a5_s03_group_hub["a5_s03_group_hub｜外拍空檔・揀邊組跟住"]
     a5_s04_diana_route["a5_s04_diana_route｜西九海邊・Diana"]
     a5_s04_diana_reject["a5_s04_diana_reject｜當眾食檸檬・臭朵傳遍姊妹團"]
@@ -371,9 +390,10 @@ flowchart TD
     a5_s07_mood_low["a5_s07_mood_low｜有點疲倦同悶悶不樂"]
     a5_s08_act5_end["a5_s08_act5_end｜第五幕完・趕返酒店證婚！"]
     a5_s01_wk_arrive --> a5_s02_wind_crisis
-    a5_s02_wind_crisis -->|"1. 即刻企去上風位用西裝褸幫姊妹團同新娘擋風 (姊妹印象(隱)+12 順利+4 體力-8 心情(隱)+2 / 好感:Onnie+8 Diana+6 …"| a5_s03_group_hub
-    a5_s02_wind_crisis -->|"2. 衝去救攝影師塊反光板，順便幫森壓住道具箱 (順利+5 兄弟+3 體力-8 / 好感:森+10)"| a5_s03_group_hub
+    a5_s02_wind_crisis -->|"1. 即刻企去上風位用西裝褸幫姊妹團同新娘擋風 (姊妹印象(隱)+12 順利-4 兄弟-6 體力-14 心情(隱)+2 / 好感:Onnie+8 Di…"| a5_s02b_wind_coat_backfire
+    a5_s02_wind_crisis -->|"2. 衝去救攝影師塊反光板，順便幫森壓住道具箱 (順利+5 兄弟+3 體力-14 / 好感:森+10)"| a5_s03_group_hub
     a5_s02_wind_crisis -->|"3. 舉手機影低大家頭髮亂飛嘅黑圖笑到肚痛 (姊妹印象(隱)-10 順利-10 心情(隱)+5 新郎不滿(隱)+8 / 好感:Jenny-6 Onni…"| a5_s03_group_hub
+    a5_s02b_wind_coat_backfire --> a5_s03_group_hub
     a5_s03_group_hub -->|"1. 去睇下被風吹到披肩亂飛嘅高冷美人 Diana"| a5_s04_diana_route
     a5_s03_group_hub -->|"2. 行去海邊欄杆搵獨自沉默嘅 Momo"| a5_s04_momo_route
     a5_s03_group_hub -->|"3. 同兄弟團（阿軍／Marcus）研究搞鬼大合照 Pose"| a5_s04_bro_shoot
@@ -403,7 +423,7 @@ flowchart TD
 
 ---
 
-## 2.6 第六幕・婚禮（共 29 場・act6.js）
+## 2.6 第六幕・婚禮（共 30 場・act6.js）
 
 ```mermaid
 flowchart TD
@@ -434,6 +454,7 @@ flowchart TD
     a6_s07_sisters_cold["a6_s07_sisters_cold｜合照企最邊位｜「心情(隱)-6」"]
     a6_s07b_bouquet_toss["a6_s07b_bouquet_toss｜拋花球大混戰｜「心情(隱)+2」"]
     a6_s08_photo_marathon["a6_s08_photo_marathon｜影相馬拉松｜「體力-6」"]
+    a6_s08b_fatigue_fumble["a6_s08b_fatigue_fumble｜體力見底・合照差啲失足｜「順利-6 心情(隱)-6」"]
     a6_s08c_sam_chat["a6_s08c_sam_chat｜後台五分鐘・森嘅放心｜「順利+3 兄弟+3 心情(隱)+3」"]
     a6_s09_act6_end["a6_s09_act6_end｜第六幕完・晚宴開席！"]
     a6_s01_ceremony_prep --> a6_s01b_guest_reception
@@ -443,9 +464,9 @@ flowchart TD
     a6_s01c_rec_diana --> a6_s02_pre_ceremony_crisis
     a6_s01c_rec_alexis --> a6_s02_pre_ceremony_crisis
     a6_s01c_rec_momo --> a6_s02_pre_ceremony_crisis
-    a6_s02_pre_ceremony_crisis -->|"1. 衝去控制室用自己電話駁藍牙救 BGM！ (順利+6 體力-8 兄弟+3 / 好感:森+8 Onnie+6)"| a6_s03_fix_bgm
-    a6_s02_pre_ceremony_crisis -->|"2. 幫手喺後台同新娘房之間狂搵結婚戒指盒！ (順利+6 體力-10 新郎不滿(隱)-10 / 好感:新郎+8 Alexis+6)"| a6_s03_find_ring
-    a6_s02_pre_ceremony_crisis -->|"3. 留低陪住新郎做深呼吸，交畀森同 Marcus 救場 (兄弟+6 順利+2 新郎不滿(隱)-8 心情(隱)+2 / 好感:新郎+10 Marcus…"| a6_s03_calm_groom
+    a6_s02_pre_ceremony_crisis -->|"1. 衝去控制室用自己電話駁藍牙救 BGM！ (順利+6 體力-14 兄弟+3 新郎不滿(隱)+6 / 好感:森+8 Onnie+6)"| a6_s03_fix_bgm
+    a6_s02_pre_ceremony_crisis -->|"2. 幫手喺後台同新娘房之間狂搵結婚戒指盒！ (順利-5 姊妹印象(隱)+8 體力-14 新郎不滿(隱)-10 / 好感:新郎+8 Alexis+6)"| a6_s03_find_ring
+    a6_s02_pre_ceremony_crisis -->|"3. 留低陪住新郎做深呼吸，交畀森同 Marcus 救場 (兄弟+8 順利-6 新郎不滿(隱)-10 心情(隱)+2 / 好感:新郎+10 Marcu…"| a6_s03_calm_groom
     a6_s03_fix_bgm --> a6_s03b_gordon_mic_check
     a6_s03_find_ring --> a6_s03b_gordon_mic_check
     a6_s03_calm_groom --> a6_s03b_gordon_mic_check
@@ -475,15 +496,18 @@ flowchart TD
     a6_s07_sisters_warm --> a6_s07b_bouquet_toss
     a6_s07_sisters_cold --> a6_s07b_bouquet_toss
     a6_s07b_bouquet_toss --> a6_s08_photo_marathon
-    a6_s08_photo_marathon -->|"條件:((state.affinity.sam // 0) ＞= 65 ? 'a6_s08c_sam_chat' : 'a…"| a6_s08c_sam_chat
-    a6_s08_photo_marathon -->|"條件:((state.affinity.sam // 0) ＞= 65 ? 'a6_s08c_sam_chat' : 'a…"| a6_s09_act6_end
+    a6_s08_photo_marathon -->|"條件:if (state.stats.stamina ＜= 25) return 'a6_s08b_fatigue_fum…"| a6_s08b_fatigue_fumble
+    a6_s08_photo_marathon -->|"條件:if (state.stats.stamina ＜= 25) return 'a6_s08b_fatigue_fum…"| a6_s08c_sam_chat
+    a6_s08_photo_marathon -->|"條件:if (state.stats.stamina ＜= 25) return 'a6_s08b_fatigue_fum…"| a6_s09_act6_end
+    a6_s08b_fatigue_fumble -->|"條件:((state.affinity.sam // 0) ＞= 65 ? 'a6_s08c_sam_chat' : 'a…"| a6_s08c_sam_chat
+    a6_s08b_fatigue_fumble -->|"條件:((state.affinity.sam // 0) ＞= 65 ? 'a6_s08c_sam_chat' : 'a…"| a6_s09_act6_end
     a6_s08c_sam_chat --> a6_s09_act6_end
     a6_s09_act6_end --> a7_s01_banquet_prep
 ```
 
 ---
 
-## 2.7 第七幕・晚宴（共 58 場・act7.js）
+## 2.7 第七幕・晚宴（共 67 場・act7.js）
 
 ```mermaid
 flowchart TD
@@ -513,21 +537,30 @@ flowchart TD
     a7_s05c_chat_momo["a7_s05c_chat_momo｜宴會廳角落・Momo 嘅真笑｜「姊妹印象(隱)+6 心動+12 心情(隱)+3 / 好感:Momo+12 / 旗:momoQuietNoticed…"]
     a7_s05c_chat_bros["a7_s05c_chat_bros｜兄弟枱・重提中學球賽｜「兄弟+4 心情(隱)+3 / 好感:阿軍+6 Marcus+6」"]
     a7_s06_speech_crisis["a7_s06_speech_crisis｜突發！司儀突然嗌兄弟代表致辭"]
+    a7_s06b_speech_you_fail["a7_s06b_speech_you_fail｜狀態差仲頂硬上・致辭炒車！｜「順利-8 新郎不滿(隱)+6 體力-6」"]
     a7_s06b_speech_you["a7_s06b_speech_you｜你上台致辭・全場鼓掌｜「順利+3 兄弟+4 姊妹印象(隱)+6 新郎不滿(隱)-8 體力-4 / 好感:新郎+8 新娘+6」"]
     a7_s06b_speech_marcus["a7_s06b_speech_marcus｜Marcus 棟篤笑級致辭｜「順利+4 兄弟+3 心情(隱)+3 / 好感:Marcus+10」"]
     a7_s06b_speech_gordon["a7_s06b_speech_gordon｜Gordon 致辭變個人騷｜「順利-10 姊妹印象(隱)-6 心情(隱)+2」"]
     a7_s07_second_march_in["a7_s07_second_march_in｜第二次進場・切蛋糕儀式"]
+    a7_s07b_stamina_sos["a7_s07b_stamina_sos｜體力告急・後台求生抉擇！"]
+    a7_s07c_rest_miss["a7_s07c_rest_miss｜錯過幫手拎換衫袋"]
     a7_s08_toast_wine["a7_s08_toast_wine｜敬酒前・真酒定仿酒？"]
     a7_s08b_real_wine["a7_s08b_real_wine｜真酒落肚・酒意開始上腦"]
     a7_s08b_fake_wine_jenny["a7_s08b_fake_wine_jenny｜Jenny 嗅到陣烏龍茶味！"]
     a7_s08c_switch_real_wine["a7_s08c_switch_real_wine｜即時轉返真酒"]
     a7_s08c_fake_bluff["a7_s08c_fake_bluff｜死撐被笑到面紅｜「姊妹印象(隱)-6 兄弟-6」"]
     a7_s08c_fake_admit["a7_s08c_fake_admit｜意外獲得諒解｜「順利+3 姊妹印象(隱)+4 / 好感:Onnie+4」"]
+    a7_s09_fake_busted["a7_s09_fake_busted｜波友枱聞穿仿酒・起鬨罰飲！"]
+    a7_s09b_fake_drink_reply["a7_s09b_fake_drink_reply｜全枱拍手・面紅上腦"]
+    a7_s09b_fake_refuse_reply["a7_s09b_fake_refuse_reply｜被舊波友起鬨噓爆"]
     a7_s09_table_toast_wave["a7_s09_table_toast_wave｜波友枱伏擊・特調混合杯"]
     a7_s10_father_xo["a7_s10_father_xo｜突發事件・外父請飲 XO！"]
     a7_s10b_xo_hero["a7_s10b_xo_hero｜XO 一飲而盡・全枱拍爛手掌"]
     a7_s10b_xo_gordon["a7_s10b_xo_gordon｜Gordon 慘變擋酒專員"]
-    a7_s10b_xo_polite["a7_s10b_xo_polite｜禮貌淺嚐・有少少冷場"]
+    a7_s10b_xo_polite["a7_s10b_xo_polite｜外父二次追擊！"]
+    a7_s10c_xo_groom_save["a7_s10c_xo_groom_save｜新郎硬頭皮幫你解圍"]
+    a7_s10c_xo_bros_split["a7_s10c_xo_bros_split｜阿軍同森勉強幫手分半"]
+    a7_s10c_xo_gordon_chaos["a7_s10c_xo_gordon_chaos｜Gordon 飲醉即時發酒瘟！"]
     a7_s11_jenny_drunk["a7_s11_jenny_drunk｜Jenny 飲醉・差啲搶咪爆粗！"]
     a7_s11b_jenny_saved["a7_s11b_jenny_saved｜成功拆除咪高峰炸彈"]
     a7_s11b_jenny_clap["a7_s11b_jenny_clap｜掌聲蓋過粗口"]
@@ -589,13 +622,20 @@ flowchart TD
     a7_s05c_chat_alexis --> a7_s06_speech_crisis
     a7_s05c_chat_momo --> a7_s06_speech_crisis
     a7_s05c_chat_bros --> a7_s06_speech_crisis
-    a7_s06_speech_crisis -->|"1. 自己頂硬上台真誠致辭"| a7_s06b_speech_you
+    a7_s06_speech_crisis -->|"1. 自己頂硬上台真誠致辭 (條件)"| a7_s06b_speech_you_fail
+    a7_s06_speech_crisis -->|"1. 自己頂硬上台真誠致辭 (條件)"| a7_s06b_speech_you
     a7_s06_speech_crisis -->|"2. 推金句王 Marcus 上台"| a7_s06b_speech_marcus
     a7_s06_speech_crisis -->|"3. 推 Gordon 上台自爆"| a7_s06b_speech_gordon
+    a7_s06b_speech_you_fail --> a7_s07_second_march_in
     a7_s06b_speech_you --> a7_s07_second_march_in
     a7_s06b_speech_marcus --> a7_s07_second_march_in
     a7_s06b_speech_gordon --> a7_s07_second_march_in
-    a7_s07_second_march_in --> a7_s08_toast_wine
+    a7_s07_second_march_in -->|"條件:(state.stats.stamina ＜= 30 ? 'a7_s07b_stamina_sos' : 'a7_s…"| a7_s07b_stamina_sos
+    a7_s07_second_march_in -->|"條件:(state.stats.stamina ＜= 30 ? 'a7_s07b_stamina_sos' : 'a7_s…"| a7_s08_toast_wine
+    a7_s07b_stamina_sos -->|"1. 硬頂落去唔抖，直接去敬酒戰場 (順利+2)"| a7_s08_toast_wine
+    a7_s07b_stamina_sos -->|"2. 匿埋後台小休 5 分鐘 (體力+10 順利-3 / 好感:Onnie-6)"| a7_s07c_rest_miss
+    a7_s07b_stamina_sos -->|"3. 匿埋後台小休 10 分鐘 (體力+15 順利-6 / 好感:Onnie-6)"| a7_s07c_rest_miss
+    a7_s07c_rest_miss --> a7_s08_toast_wine
     a7_s08_toast_wine -->|"1. 夠義氣，一定用真酒！ (解鎖:醉意 / 兄弟+4 醉意+35 心情(隱)+2 / 旗:usedRealWinetrue)"| a7_s08b_real_wine
     a7_s08_toast_wine -->|"2. 身子要緊，一定係仿酒 (順利+2 姊妹印象(隱)-5 / 旗:usedFakeWinetrue)"| a7_s08b_fake_wine_jenny
     a7_s08b_real_wine --> a7_s09_table_toast_wave
@@ -603,8 +643,12 @@ flowchart TD
     a7_s08b_fake_wine_jenny -->|"2. 老實承認：「我怕飲醉幫唔到新人執嘢呀！」"| a7_s08c_fake_admit
     a7_s08b_fake_wine_jenny -->|"3. 轉返真酒：「好啦好啦唔偷雞，即刻換返杯真紅酒！」 (解鎖:醉意 / 兄弟+4 姊妹印象(隱)+4 醉意+35 心情(隱)+2 / 旗:usedR…"| a7_s08c_switch_real_wine
     a7_s08c_switch_real_wine --> a7_s09_table_toast_wave
-    a7_s08c_fake_bluff --> a7_s09_table_toast_wave
-    a7_s08c_fake_admit --> a7_s09_table_toast_wave
+    a7_s08c_fake_bluff --> a7_s09_fake_busted
+    a7_s08c_fake_admit --> a7_s09_fake_busted
+    a7_s09_fake_busted -->|"1. 硬食罰飲賠罪：「好啦好啦我自罰！」 (解鎖:醉意 / 兄弟+4 醉意+35 體力-6)"| a7_s09b_fake_drink_reply
+    a7_s09_fake_busted -->|"2. 死都唔飲，笑住推開 (兄弟-12 新郎不滿(隱)+8)"| a7_s09b_fake_refuse_reply
+    a7_s09b_fake_drink_reply --> a7_s10_father_xo
+    a7_s09b_fake_refuse_reply --> a7_s10_father_xo
     a7_s09_table_toast_wave -->|"1. 幫新郎頂一半：「踢波輸波一齊罰，飲杯！」 (解鎖:醉意 / 兄弟+6 醉意+20 體力-6 新郎不滿(隱)-8)"| a7_s10_father_xo
     a7_s09_table_toast_wave -->|"2. 用說話幫新郎化解：「今晚仲要入洞房，唔好玩咁盡！」 (順利+3 兄弟+4)"| a7_s10_father_xo
     a7_s09_table_toast_wave -->|"3. 沉默 (兄弟-6 新郎不滿(隱)+4)"| a7_s10_father_xo
@@ -613,7 +657,13 @@ flowchart TD
     a7_s10_father_xo -->|"3. 禮貌推塘只抿一細啖：「多謝世伯，小小地可以喇，我陣間仲要幫手執嘢！」 (解鎖:醉意 / 順利-10 新郎不滿(隱)+8 醉意+15)"| a7_s10b_xo_polite
     a7_s10b_xo_hero --> a7_s11_jenny_drunk
     a7_s10b_xo_gordon --> a7_s11_jenny_drunk
-    a7_s10b_xo_polite --> a7_s11_jenny_drunk
+    a7_s10b_xo_polite -->|"1. 外父睇怕都好難推，唯有硬食乾杯 (解鎖:醉意 / 順利+8 新郎不滿(隱)-8 醉意+55 體力-12 心情(隱)+2)"| a7_s10b_xo_hero
+    a7_s10b_xo_polite -->|"2. 都知新郎好忙，但佢最易幫口解圍 (順利-8 新郎不滿(隱)+12)"| a7_s10c_xo_groom_save
+    a7_s10b_xo_polite -->|"3. 阿軍同森都好唔飲得，但都幫手頂到一半掛 (解鎖:醉意 / 醉意+25 兄弟-10 / 好感:阿軍-6 森-6)"| a7_s10c_xo_bros_split
+    a7_s10b_xo_polite -->|"4. Gordon 好易發酒瘟但都叫飲開酒，搵佢幫手一定頂晒嘅 (順利-10 / 好感:Gordon-6)"| a7_s10c_xo_gordon_chaos
+    a7_s10c_xo_groom_save --> a7_s11_jenny_drunk
+    a7_s10c_xo_bros_split --> a7_s11_jenny_drunk
+    a7_s10c_xo_gordon_chaos --> a7_s11_jenny_drunk
     a7_s11_jenny_drunk -->|"1. 即刻衝上去遞杯蜜糖水兼幫 Onnie 拉走 Jenny (順利+5 姊妹印象(隱)+10 體力-6 / 好感:Onnie+10 Jenny+4)"| a7_s11b_jenny_saved
     a7_s11_jenny_drunk -->|"2. 行埋去開玩笑叫全場拍掌掩蓋佢講粗口 (順利+2 兄弟+4 心情(隱)+2)"| a7_s11b_jenny_clap
     a7_s11_jenny_drunk -->|"3. Jenny 咁串，一於食花生企喺度睇佢會唔會自己爆大鑊 (順利-16 姊妹印象(隱)-8 新郎不滿(隱)+8)"| a7_s11b_jenny_watch
@@ -698,10 +748,10 @@ flowchart TD
     D1{"1. 體力 ＜= 14 ？"}
     D2{"2. 已解鎖醉意值 且 醉意值 ＞= 95 ？"}
     D3{"3. 姊妹印象(隱) ＜= 25 或 scumbagFlag 或 scumbagStrikes ＞= 2 或 對 Diana/Alexis 心動達標 ？"}
-    D4{"4. 新郎不滿(隱) ＞= 45 ？"}
+    D4{"4. 新郎不滿(隱) ＞= 52 ？"}
     D5{"5. 婚禮順利 ＜= 38 ？"}
     D6{"6. heartTarget=momo 且 心動＞=98 且 Momo好感＞=98 且 心情＞=88 且 順利＞=60 且 非臭朵 ？"}
-    D7{"7. 兄弟友誼＞=84 且 婚禮順利＞=86 且 新郎不滿＜15 ？"}
+    D7{"7. 兄弟友誼＞=78 且 婚禮順利＞=80 且 新郎不滿＜15 ？"}
     D8{"8. 婚禮順利 ＞= 65 ？"}
     START --> D1
     D1 -->|"是"| R1["結局 1：體力透支・梳化英雄（鬧劇・提早）"]

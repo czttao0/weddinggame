@@ -738,6 +738,24 @@ html, body {
   border-color: var(--gold-100);
 }
 
+.choice-btn.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.35);
+}
+
+.choice-btn.is-disabled:hover {
+  transform: none;
+  background: linear-gradient(var(--champagne-25), var(--champagne-25)), var(--walnut-75);
+  border-color: var(--gold-50);
+}
+
+.choice-lock {
+  font-size: 11.5px;
+  color: var(--blush-100);
+  margin-top: 2px;
+}
+
 .choice-num {
   width: 26px;
   height: 26px;
@@ -1302,4 +1320,216 @@ html, body {
   .char-shoulders { width: 64px; height: 36px; }
   .dialogue-text { font-size: 14.5px; }
   .stat-pill { min-width: 78px; }
+}
+
+/* ==================== 隱藏稱號徽章 ==================== */
+.ending-titles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: -4px 0 14px;
+}
+
+.ending-titles:empty {
+  display: none;
+}
+
+.title-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--walnut-100);
+  background: linear-gradient(135deg, #f8ecd0 0%, #e5c988 100%);
+  border: 1.5px solid var(--gold-100);
+  border-radius: 999px;
+  padding: 5px 14px;
+  box-shadow: 0 3px 10px rgba(201, 164, 92, 0.28);
+}
+
+/* ==================== 5 秒婚禮互動小遊戲 ==================== */
+.minigame-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(34, 26, 22, 0.62);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 45;
+  animation: mgFadeIn 0.22s ease;
+}
+
+@keyframes mgFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.mg-card {
+  width: min(440px, 94%);
+  background: var(--ivory-100);
+  border: 2px solid var(--gold-100);
+  border-radius: 22px;
+  padding: 20px 22px 18px;
+  text-align: center;
+  box-shadow: 0 18px 42px rgba(20, 14, 10, 0.42);
+}
+
+.mg-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cognac-100);
+  background: var(--champagne-25);
+  border: 1px solid var(--gold-50);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.mg-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--walnut-100);
+  margin-bottom: 6px;
+}
+
+.mg-title.is-perfect { color: #b68421; }
+.mg-title.is-good { color: #4e8a6e; }
+.mg-title.is-miss { color: var(--kwa-red-100); }
+
+.mg-desc {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--walnut-75);
+  margin-bottom: 12px;
+}
+
+.mg-stats-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cognac-100);
+  margin-bottom: 6px;
+}
+
+.mg-meter {
+  width: 100%;
+  height: 18px;
+  background: var(--champagne-50);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--gold-50);
+  margin-bottom: 14px;
+}
+
+.mg-meter-fill {
+  height: 100%;
+  transition: width 0.08s ease;
+  border-radius: 999px;
+}
+
+.mg-fill-gold {
+  background: linear-gradient(90deg, var(--sage-100) 0%, var(--gold-100) 100%);
+}
+
+.mg-track {
+  position: relative;
+  width: 100%;
+  height: 30px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2px solid var(--walnut-50);
+  background: #d8cfc4;
+  margin-bottom: 14px;
+}
+
+.mg-track-rainbow {
+  background: linear-gradient(90deg, #e4b4b0 0%, #f3d7a8 25%, #b9d7c5 50%, #a9c6d9 75%, #d6b8d9 100%);
+}
+
+.mg-track-photo {
+  background: linear-gradient(90deg, #567282 0%, #7e9486 50%, #567282 100%);
+}
+
+.mg-zone-good {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(250, 247, 242, 0.45);
+  border-left: 2px dashed rgba(255, 255, 255, 0.8);
+  border-right: 2px dashed rgba(255, 255, 255, 0.8);
+}
+
+.mg-zone-perfect {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(201, 164, 92, 0.88);
+  box-shadow: 0 0 12px rgba(201, 164, 92, 0.9);
+}
+
+.mg-cursor {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 8px;
+  transform: translateX(-50%);
+  background: var(--kwa-red-100);
+  border: 2px solid #fff;
+  border-radius: 4px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
+}
+
+.mg-btn {
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ivory-100);
+  background: linear-gradient(135deg, var(--kwa-red-100) 0%, #c83e42 100%);
+  box-shadow: 0 6px 16px rgba(164, 36, 40, 0.35);
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+
+.mg-btn:active,
+.mg-btn.is-pop {
+  transform: scale(0.95);
+}
+
+.mg-btn-done {
+  background: linear-gradient(135deg, var(--sage-100) 0%, #5e7a69 100%);
+  box-shadow: 0 6px 16px rgba(94, 122, 105, 0.32);
+}
+
+.mg-skip {
+  margin-top: 8px;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  color: var(--taupe-100);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.mg-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  pointer-events: none;
+  z-index: 48;
+  animation: mgFlash 0.42s ease forwards;
+}
+
+@keyframes mgFlash {
+  0% { opacity: 0.92; }
+  100% { opacity: 0; }
 }
