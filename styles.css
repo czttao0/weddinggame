@@ -1230,6 +1230,14 @@ html, body {
   gap: 10px;
 }
 
+.share-feedback {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cognac-100);
+  text-align: center;
+}
+
 .debug-panel {
   position: fixed;
   top: 64px;
