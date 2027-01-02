@@ -7,7 +7,7 @@ window.WeddingGame = window.WeddingGame || {};
    * 貼上你嘅 Google Apps Script Web App URL（部署後獲得，以 /exec 結尾）。
    * 留空時會自動跳過回報，完全唔影響離線雙擊 index.html 遊玩。
    */
-  const ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbzva8iQYwksB6QHtWC71EBIn-vKLeyF4w8_nwYO8BjjgRgwkR9HHpNmhul5JpXGpZCSug/exec';
+  const ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbw3nqwoXJ3FDl_CCCM0hCrY89RogQ_kuspEkGFJN2t3masKcxsFSOoFKpUN0x-e7XNRxg/exec';
   const PLAYER_ID_KEY = 'wedding_vn_player_id';
 
   function getPlayerId() {
@@ -33,7 +33,6 @@ window.WeddingGame = window.WeddingGame || {};
       fetch(ENDPOINT_URL, {
         method: 'POST',
         mode: 'no-cors',
-        keepalive: true,
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       }).catch(() => {});
