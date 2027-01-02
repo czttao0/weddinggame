@@ -15,6 +15,7 @@ window.WeddingGame = window.WeddingGame || {};
       const name = ui.playerNameInput.value.trim() || 'Jonathan';
       const groomName = (ui.groomNameInput && ui.groomNameInput.value.trim()) || 'Toto';
       const res = engine.newGame(name, groomName);
+      if (WG.ANALYTICS) WG.ANALYTICS.trackStart(engine.state);
       ui.showScreen('game');
       ui.renderLine(res.report);
     });
@@ -58,6 +59,7 @@ window.WeddingGame = window.WeddingGame || {};
     ui.btnEndingRestart.addEventListener('click', () => {
       WG.AUDIO.choice();
       const res = engine.newGame(engine.state.playerName, engine.state.groomName);
+      if (WG.ANALYTICS) WG.ANALYTICS.trackStart(engine.state);
       ui.showScreen('game');
       ui.renderLine(res.report);
     });

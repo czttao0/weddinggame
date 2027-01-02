@@ -156,6 +156,7 @@ window.WeddingGame = window.WeddingGame || {};
       this.endingEpilogue = document.getElementById('ending-epilogue');
       this.endingStats = document.getElementById('ending-stats');
       this.btnEndingShare = document.getElementById('btn-ending-share');
+      this.endingShareFeedback = document.getElementById('ending-share-feedback');
       this.btnEndingRestart = document.getElementById('btn-ending-restart');
       this.btnEndingGallery = document.getElementById('btn-ending-gallery');
       this.btnEndingTitle = document.getElementById('btn-ending-title');
@@ -615,12 +616,13 @@ window.WeddingGame = window.WeddingGame || {};
       const s = this.engine.state;
       const gallery = WG.STORAGE.getGallery();
       const unlockedCount = Object.keys(gallery).length;
+      const titles = WG.evaluateTitles ? WG.evaluateTitles(s) : [];
+      if (WG.ANALYTICS) WG.ANALYTICS.trackEnding(ending, s, titles);
 
       this.endingBadge.textContent = ending.badge;
       this.endingBadge.style.backgroundColor = ending.accent;
       this.endingTitle.textContent = resolveEndingText(ending.title, s);
       if (this.endingTitles) {
-        const titles = WG.evaluateTitles ? WG.evaluateTitles(s) : [];
         this.endingTitles.innerHTML = titles.map((t) => '<span class="title-pill">' + t.label + '</span>').join('');
       }
       if (this.endingCg) {
@@ -647,6 +649,10 @@ window.WeddingGame = window.WeddingGame || {};
         '<div class="end-stat"><span>結局圖鑑進度</span><strong>' + unlockedCount + ' / ' + WG.ENDINGS.length + '</strong></div>';
 
       this.showScreen('ending');
+      if (this.endingShareFeedback) {
+        this.endingShareFeedback.textContent = '';
+        this.endingShareFeedback.classList.add('hidden');
+      }
     }
 
     openModal(title, htmlContent) {
@@ -1139,60 +1145,93 @@ window.WeddingGame = window.WeddingGame || {};
       return canvas;
     }
 
+    setShareFeedback(msg) {
+      if (!this.endingShareFeedback) return;
+      if (!msg) {
+        this.endingShareFeedback.textContent = '';
+        this.endingShareFeedback.classList.add('hidden');
+        return;
+      }
+      this.endingShareFeedback.textContent = msg;
+      this.endingShareFeedback.classList.remove('hidden');
+    }
+
+    canvasToBlobSafe(canvas) {
+      return new Promise((resolve) => {
+        try {
+          if (!canvas.toBlob) {
+            resolve(null);
+            return;
+          }
+          canvas.toBlob((blob) => resolve(blob || null), 'image/png');
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
     async shareEndingStory() {
       const ending = this.currentEnding;
-      if (!ending) return;
-      const cgSrc = (WG.ENDING_CG_DATA && WG.ENDING_CG_DATA[ending.id]) || ending.image || null;
-      const cgImg = await this.loadImageForCanvas(cgSrc);
-      let canvas = this.buildEndingStoryCanvas(ending, this.engine.state, cgImg);
-      const fileName = '兄弟團大作戰_' + ending.id + '_IGStory.png';
-      let dataUrl;
+      if (!ending || !this.btnEndingShare) return;
+
+      const origText = this.btnEndingShare.textContent;
+      this.btnEndingShare.disabled = true;
+      this.btnEndingShare.textContent = '產生中…';
+      this.setShareFeedback('');
+
       try {
-        dataUrl = canvas.toDataURL('image/png');
-      } catch (e) {
-        canvas = this.buildEndingStoryCanvas(ending, this.engine.state, null);
-        dataUrl = canvas.toDataURL('image/png');
-      }
+        const cgSrc = (WG.ENDING_CG_DATA && WG.ENDING_CG_DATA[ending.id]) || ending.image || null;
+        const cgImg = await this.loadImageForCanvas(cgSrc);
+        let canvas = this.buildEndingStoryCanvas(ending, this.engine.state, cgImg);
+        let blob = await this.canvasToBlobSafe(canvas);
+        if (!blob) {
+          canvas = this.buildEndingStoryCanvas(ending, this.engine.state, null);
+          blob = await this.canvasToBlobSafe(canvas);
+        }
+        if (!blob) {
+          this.setShareFeedback('暫時未能產生分享圖，請再試一次。');
+          return;
+        }
 
-      // Auto-trigger download
-      const link = document.createElement('a');
-      link.download = fileName;
-      link.href = dataUrl;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+        const fileName = '兄弟團大作戰_' + ending.id + '.png';
+        const file = new File([blob], fileName, { type: 'image/png' });
+        const resolvedTitle = resolveEndingText(ending.title, this.engine.state);
 
-      const html =
-        '<div class="share-preview-wrap">' +
-          '<img class="share-preview-img" src="' + dataUrl + '" alt="IG Story 分享圖" />' +
-          '<p class="share-preview-tip">已自動下載 1080×1920 PNG（可直接上傳到 IG Story）。</p>' +
-          '<div class="share-preview-actions">' +
-            '<a class="btn-primary" style="text-decoration:none" href="' + dataUrl + '" download="' + fileName + '">再次下載 PNG</a>' +
-            '<button class="btn-secondary" id="btn-native-share" style="display:none">系統分享</button>' +
-          '</div>' +
-        '</div>';
-
-      this.openModal('IG Story 分享圖預覽（1080 × 1920）', html);
-
-      if (navigator.share && canvas.toBlob) {
-        canvas.toBlob((blob) => {
-          if (!blob) return;
-          const file = new File([blob], fileName, { type: 'image/png' });
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            const btn = document.getElementById('btn-native-share');
-            if (btn) {
-              btn.style.display = '';
-              btn.addEventListener('click', () => {
-                const resolvedTitle = resolveEndingText(ending.title, this.engine.state);
-                navigator.share({
-                  title: '兄弟團大作戰 — ' + resolvedTitle,
-                  text: '我玩《兄弟團大作戰》拎到【' + resolvedTitle + '】結局！',
-                  files: [file]
-                }).catch(() => {});
-              });
+        // Try native OS Share Sheet first (same pattern as other games)
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: '兄弟團大作戰 — ' + resolvedTitle,
+              text: '我玩《兄弟團大作戰》拎到【' + resolvedTitle + '】結局！'
+            });
+            this.setShareFeedback('已分享！');
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') {
+              this.setShareFeedback('');
+              return;
             }
           }
-        }, 'image/png');
+        }
+
+        // Fallback: direct PNG download with inline feedback (no modal popup)
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        this.setShareFeedback('已儲存 1080×1920 分享圖！');
+      } catch (err) {
+        if (!err || err.name !== 'AbortError') {
+          this.setShareFeedback('分享失敗，請再試一次。');
+        }
+      } finally {
+        this.btnEndingShare.disabled = false;
+        this.btnEndingShare.textContent = origText;
       }
     }
 
